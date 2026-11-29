@@ -1,39 +1,62 @@
-upstream moved: 4 commit(s), ..b15f9d8
+upstream moved: 4 commit(s), ..8ac3143
 Auto-merging .claude-plugin/marketplace.json
+Auto-merging docs/reference.md
 Auto-merging package.json
 Auto-merging plugins/pstack/.claude-plugin/plugin.json
 Auto-merging plugins/pstack/.codex-plugin/plugin.json
 Auto-merging plugins/pstack/.muse-plugin/plugin.json
+Auto-merging plugins/pstack/skills/poteto-mode/references/codex-tools.md
 Merge made by the 'ort' strategy.
- .claude-plugin/marketplace.json                    |  2 +-
- CHANGES.md                                         |  8 +++++++
- VERSION                                            |  2 +-
- installer/package.json                             |  2 +-
- kimi.plugin.json                                   |  2 +-
- package.json                                       |  4 ++--
- plugins/pstack/.antigravity-plugin/plugin.json     |  2 +-
- plugins/pstack/.claude-plugin/plugin.json          |  4 ++--
- plugins/pstack/.codex-plugin/plugin.json           |  4 ++--
- plugins/pstack/.github/plugin/plugin.json          |  2 +-
- plugins/pstack/.grok-plugin/plugin.json            |  2 +-
- plugins/pstack/.muse-plugin/plugin.json            |  2 +-
- plugins/pstack/omp/index.mjs                       |  5 ++---
- plugins/pstack/package.json                        |  2 +-
- plugins/pstack/pi/config.ts                        | 25 ++++++++++++++++------
- plugins/pstack/pi/hc-child.ts                      | 15 ++++++++-----
- .../skills/poteto-mode/references/agy-tools.md     |  2 +-
- .../skills/poteto-mode/references/omp-tools.md     | 10 ++++++---
- tests/agy.test.mjs                                 | 10 +++++++++
- tests/omp.test.mjs                                 | 20 +++++++++++++----
- tests/pi/config.test.mjs                           | 10 ++++++++-
- tests/pi/hc-child.test.mjs                         |  8 ++++++-
- 22 files changed, 103 insertions(+), 40 deletions(-)
+ .claude-plugin/marketplace.json                    |   2 +-
+ CHANGES.md                                         |  12 +
+ VERSION                                            |   2 +-
+ docs/pi-equivalence.md                             |   2 +-
+ docs/reference.md                                  |   8 +-
+ installer/package.json                             |   2 +-
+ kimi.plugin.json                                   |   2 +-
+ package.json                                       |   4 +-
+ plugins/pstack/.antigravity-plugin/plugin.json     |   2 +-
+ plugins/pstack/.claude-plugin/plugin.json          |   4 +-
+ plugins/pstack/.codex-plugin/plugin.json           |   4 +-
+ plugins/pstack/.github/plugin/plugin.json          |   2 +-
+ plugins/pstack/.grok-plugin/plugin.json            |   2 +-
+ plugins/pstack/.muse-plugin/plugin.json            |   2 +-
+ plugins/pstack/package.json                        |   2 +-
+ plugins/pstack/pi/agent-text.ts                    |   7 +-
+ plugins/pstack/pi/agent-tools.ts                   |   4 +-
+ plugins/pstack/pi/agents.ts                        | 112 +++---
+ plugins/pstack/pi/child.ts                         |   1 +
+ plugins/pstack/pi/config.ts                        |   2 +
+ plugins/pstack/pi/hc-child.ts                      |  18 +-
+ plugins/pstack/pi/orca-child.ts                    | 230 +++++++++++++
+ plugins/pstack/pi/t3-child.ts                      | 118 +++++--
+ .../skills/poteto-mode/references/codex-tools.md   |   5 +-
+ .../skills/poteto-mode/references/pi-tools.md      |   7 +-
+ tests/codex.test.mjs                               |   9 +
+ tests/pi/agents-launch.test.mjs                    | 151 ++++++++-
+ tests/pi/agents-run.test.mjs                       |   5 +-
+ tests/pi/agents-session.test.mjs                   |  58 +++-
+ tests/pi/config.test.mjs                           |   8 +
+ tests/pi/fake-interactive-pi.mjs                   |  53 +++
+ tests/pi/fake-orca.mjs                             |  40 +++
+ tests/pi/harness.mjs                               |  15 +-
+ tests/pi/hc-child.test.mjs                         |   2 +-
+ tests/pi/orca-child.test.mjs                       | 347 +++++++++++++++++++
+ tests/pi/orca-live.test.mjs                        | 375 +++++++++++++++++++++
+ tests/pi/t3-child.test.mjs                         | 298 +++++++++++++++-
+ 37 files changed, 1800 insertions(+), 117 deletions(-)
+ create mode 100644 plugins/pstack/pi/orca-child.ts
+ create mode 100644 tests/codex.test.mjs
+ create mode 100755 tests/pi/fake-interactive-pi.mjs
+ create mode 100755 tests/pi/fake-orca.mjs
+ create mode 100644 tests/pi/orca-child.test.mjs
+ create mode 100644 tests/pi/orca-live.test.mjs
 fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json
 bun install v1.3.14 (0d9b296a)
 
 + typebox@1.3.34
 
-1 package installed [107.00ms]
+1 package installed [49.00ms]
 ok: 82 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, plugin layout, agent frontmatter, and hooks pass their checks
 ok: 82 generated files current
