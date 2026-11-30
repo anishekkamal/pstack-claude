@@ -1,17 +1,18 @@
-upstream moved: 4 commit(s), ..8ac3143
+upstream moved: 9 commit(s), ..3981719
 Auto-merging .claude-plugin/marketplace.json
 Auto-merging docs/reference.md
 Auto-merging package.json
 Auto-merging plugins/pstack/.claude-plugin/plugin.json
 Auto-merging plugins/pstack/.codex-plugin/plugin.json
 Auto-merging plugins/pstack/.muse-plugin/plugin.json
-Auto-merging plugins/pstack/skills/poteto-mode/references/codex-tools.md
+Auto-merging tools/forks.json
 Merge made by the 'ort' strategy.
  .claude-plugin/marketplace.json                    |   2 +-
- CHANGES.md                                         |  12 +
+ CHANGES.md                                         |  16 +++
  VERSION                                            |   2 +-
- docs/pi-equivalence.md                             |   2 +-
- docs/reference.md                                  |   8 +-
+ docs/reference.md                                  |   4 +-
+ installer/lib/bundle.mjs                           |  15 ++-
+ installer/lib/cli.mjs                              |   4 +-
  installer/package.json                             |   2 +-
  kimi.plugin.json                                   |   2 +-
  package.json                                       |   4 +-
@@ -22,41 +23,37 @@ Merge made by the 'ort' strategy.
  plugins/pstack/.grok-plugin/plugin.json            |   2 +-
  plugins/pstack/.muse-plugin/plugin.json            |   2 +-
  plugins/pstack/package.json                        |   2 +-
- plugins/pstack/pi/agent-text.ts                    |   7 +-
- plugins/pstack/pi/agent-tools.ts                   |   4 +-
- plugins/pstack/pi/agents.ts                        | 112 +++---
- plugins/pstack/pi/child.ts                         |   1 +
- plugins/pstack/pi/config.ts                        |   2 +
- plugins/pstack/pi/hc-child.ts                      |  18 +-
- plugins/pstack/pi/orca-child.ts                    | 230 +++++++++++++
- plugins/pstack/pi/t3-child.ts                      | 118 +++++--
- .../skills/poteto-mode/references/codex-tools.md   |   5 +-
- .../skills/poteto-mode/references/pi-tools.md      |   7 +-
- tests/codex.test.mjs                               |   9 +
- tests/pi/agents-launch.test.mjs                    | 151 ++++++++-
- tests/pi/agents-run.test.mjs                       |   5 +-
- tests/pi/agents-session.test.mjs                   |  58 +++-
- tests/pi/config.test.mjs                           |   8 +
- tests/pi/fake-interactive-pi.mjs                   |  53 +++
- tests/pi/fake-orca.mjs                             |  40 +++
- tests/pi/harness.mjs                               |  15 +-
- tests/pi/hc-child.test.mjs                         |   2 +-
- tests/pi/orca-child.test.mjs                       | 347 +++++++++++++++++++
- tests/pi/orca-live.test.mjs                        | 375 +++++++++++++++++++++
- tests/pi/t3-child.test.mjs                         | 298 +++++++++++++++-
- 37 files changed, 1800 insertions(+), 117 deletions(-)
- create mode 100644 plugins/pstack/pi/orca-child.ts
- create mode 100644 tests/codex.test.mjs
- create mode 100755 tests/pi/fake-interactive-pi.mjs
- create mode 100755 tests/pi/fake-orca.mjs
- create mode 100644 tests/pi/orca-child.test.mjs
- create mode 100644 tests/pi/orca-live.test.mjs
+ plugins/pstack/pi/agents.ts                        |  11 +-
+ plugins/pstack/pi/config.ts                        |   7 +-
+ plugins/pstack/pi/orca-child.ts                    |  32 +++--
+ plugins/pstack/pi/prompt.ts                        |  10 +-
+ plugins/pstack/pi/t3-child.ts                      |   8 +-
+ plugins/pstack/skills/babysit/SKILL.md             |   6 +-
+ .../pstack/skills/poteto-mode/playbooks/babysit.md |   2 +-
+ .../references/cloud-session-pr-reads.md           |   9 +-
+ .../skills/poteto-mode/references/pi-tools.md      |   4 +-
+ .../poteto-mode/scripts/watch-pr/cli.port.test.ts  |  41 +++++++
+ .../skills/poteto-mode/scripts/watch-pr/cli.ts     |  18 +++
+ .../scripts/watch-pr/policy.port.test.ts           | 132 +++++++++++++++++++++
+ .../skills/poteto-mode/scripts/watch-pr/policy.ts  |  17 +++
+ .../skills/poteto-mode/scripts/watch-pr/types.ts   |   2 +
+ tests/installer.test.mjs                           |  21 ++++
+ tests/pi/agents-launch.test.mjs                    |  72 ++++++++++-
+ tests/pi/config.test.mjs                           |  22 ++++
+ tests/pi/fake-orca.mjs                             |   7 +-
+ tests/pi/live.test.mjs                             |   3 +-
+ tests/pi/orca-child.test.mjs                       |  47 ++++++--
+ tests/pi/orca-live.test.mjs                        |  27 ++++-
+ tests/pi/prompt.test.mjs                           |  20 +++-
+ tests/pi/t3-child.test.mjs                         |  38 ++++--
+ tools/forks.json                                   |   8 +-
+ 40 files changed, 539 insertions(+), 94 deletions(-)
 fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json
 bun install v1.3.14 (0d9b296a)
 
 + typebox@1.3.34
 
-1 package installed [49.00ms]
+1 package installed [135.00ms]
 ok: 82 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, plugin layout, agent frontmatter, and hooks pass their checks
 ok: 82 generated files current
