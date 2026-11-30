@@ -1,4 +1,4 @@
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { promisify } from "node:util";
@@ -30,16 +30,28 @@ const userMessage = (entry: unknown): boolean => Value.Check(messageEntry, entry
 
 export interface OrcaSession {
   cli: string;
-  workspace: string;
+  worktree: { id: string } | { path: string };
 }
 
+const selector = (worktree: OrcaSession["worktree"]): string => ("id" in worktree ? `id:${worktree.id}` : `path:${worktree.path}`);
+
 // Orca's macOS app sets no ORCA_CLI_COMMAND, and on Linux a bare orca is the screen reader.
-export function orcaSession(env: NodeJS.ProcessEnv = process.env, platform: NodeJS.Platform = process.platform): OrcaSession | undefined {
+export function orcaSession(root: string, env: NodeJS.ProcessEnv = process.env, platform: NodeJS.Platform = process.platform): OrcaSession | undefined {
   if (platform === "win32") return undefined;
-  const handle = env.ORCA_TERMINAL_HANDLE;
+  const inOrca = env.ORCA_TERMINAL_HANDLE || env.ORCA_STRUCTURED_SESSION;
   const cli = env.ORCA_CLI_COMMAND || (platform === "darwin" ? "orca" : undefined);
-  const workspace = env.ORCA_WORKTREE_ID || env.ORCA_WORKSPACE_ID;
-  return handle && cli && workspace ? { cli, workspace } : undefined;
+  const id = env.ORCA_WORKTREE_ID || env.ORCA_WORKSPACE_ID;
+  return inOrca && cli ? { cli, worktree: id ? { id } : { path: root } } : undefined;
+}
+
+export function opensTabs(session: OrcaSession): boolean {
+  if ("id" in session.worktree) return true;
+  try {
+    execFileSync(session.cli, ["worktree", "show", `--worktree=${selector(session.worktree)}`, "--json"], { stdio: "ignore", timeout: CALL_TIMEOUT_MS });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function settledRun(entries: unknown[], steers: number): Pick<ChildExit, "interruption"> | undefined {
@@ -93,7 +105,7 @@ export class OrcaChild {
     const launch = `. ${quote(files.env)} && rm -- ${quote(files.env)} && p=$(cat ${quote(files.prompt)}; printf x) && p=\${p%x} && rm -- ${quote(files.prompt)} && cd ${quote(opts.cwd)} && exec ${[command, ...args].map(quote).join(" ")} -- "$p" 2>>${quote(files.err)}\n`;
     writeFileSync(files.script, launch, { mode: 0o600 });
     const from = sizeOf(opts.transcript());
-    const created = this.orca(createResult, ["terminal", "create", `--worktree=id:${opts.session.workspace}`, `--title=${opts.title}`, `--command=exec sh ${quote(files.script)}`]);
+    const created = this.orca(createResult, ["terminal", "create", `--worktree=${selector(opts.session.worktree)}`, `--title=${opts.title}`, `--command=exec sh ${quote(files.script)}`]);
     this.exited = this.drive(created, from, opts);
   }
 
@@ -102,16 +114,16 @@ export class OrcaChild {
       return { response: { success: false, error: "the message starts with ! or /, which pi's editor in the Orca tab would run as a shell or slash command; reword it" }, taken: false };
     }
     if (!message.trim()) return { response: { success: false, error: "the message is empty once pi's editor trims it, so pi would drop it" }, taken: false };
-    if (!this.settled) {
+    if (!this.settled && !this.ending) {
       // Counted before the send, so the run cannot settle while the message is on its way.
       this.steers++;
       // Pi keeps text typed into the tab before it has started in its editor, unsubmitted.
       const begun = await Promise.race([this.begun.then(() => true), this.exited.then(() => false)]);
-      const handle = begun && !this.settled ? this.handle : undefined;
+      const handle = begun && !this.settled && !this.ending ? this.handle : undefined;
       let tooLong = false;
       try {
         const sent = handle && (await this.orca(sendResult, ["terminal", "send", `--terminal=${handle}`, `--text=${message}`, "--enter"]));
-        if (sent && sent.result.send.accepted) return { response: { success: true }, taken: true };
+        if (sent && sent.result.send.accepted && !this.ending) return { response: { success: true }, taken: true };
       } catch (e) {
         tooLong = (e as NodeJS.ErrnoException).code === "E2BIG";
       }
