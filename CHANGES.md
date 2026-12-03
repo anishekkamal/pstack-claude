@@ -2,9 +2,42 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-Claude rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
-On Pi with `pi agent host: orca`, the next run of a worktree agent whose `worktree create` gave up, or whose launching pi exited while it ran, now opens its tab in the workspace Orca made anyway. The extension first asks Orca with `worktree show` for the workspace by the name it gives it, `agent-<id>`, and runs `worktree create` only when Orca reports none. That run used to make a second workspace, with a numeric suffix, and leave the first unrecorded.
+## 0.9.169 - Link each PR action to its original comment
 
-On Pi with `pi agent host: t3`, the result of a worktree agent whose thread T3 Code reports no checkout for, or whose thread cannot be read, now says that isolation was asked for but T3 Code did not report a checkout, so the agent may have run in the session thread's folder. A T3 Code that predates `isolation` likely drops it, and the result used to name no checkout and say nothing more. When `stop_agent` lands before the run ends, the extension now waits at most 1 second for the thread's checkout, where it used to wait up to the kill grace, 5 seconds by default, on top of the stop.
+`get-pr-comments` supplies a clickable source for each action and open question, including requests made in replies or review summaries.
+
+## 0.9.168 - Trace consumers across both Git revisions
+
+The impact reader lists changed definitions and evidence from callers, tests, documentation and configuration. The reviewer follows the remaining dependencies and runs the consumer to verify the effect.
+
+## 0.9.167 - Read failed checks at the current PR head
+
+The CI reader verifies the run revision before returning numbered failure lines and the job link. A full failed-step log remains available when the first excerpt is insufficient.
+
+## 0.9.166 - Reliable PR checks, install retries, and worktree cleanup
+
+This patch records six fixes that landed before the 0.9.164 version bump.
+
+- In Claude Code cloud sessions, `watch-pr` now reports `BLOCKER` when two GitHub Apps publish checks with the same name and either one fails. A later pass from the other app previously hid the failure and produced `READY`. [#608](https://github.com/michael-denyer/pstack-claude/pull/608)
+- The MiniMax installer copies the plugin into a temporary directory and moves it into place once the copy finishes. An interrupted first install can be retried, and later installs preserve user edits. [#609](https://github.com/michael-denyer/pstack-claude/pull/609)
+- If a Pi agent fails to launch after creating a Git worktree, Pi records the error and removes the new worktree and branch when they are clean. A failed resume preserves previously retained work. [#610](https://github.com/michael-denyer/pstack-claude/pull/610)
+- If the setup guide loses its override-sheet code block, the generator reports the missing block. Sync leaves the next step’s example intact. [#611](https://github.com/michael-denyer/pstack-claude/pull/611)
+- On Windows, upstream sync now matches nested files against exclusions, substitution rules, and fork declarations using the same slash-separated paths as the registry. [#612](https://github.com/michael-denyer/pstack-claude/pull/612)
+- Pi retries a failed Git root lookup. A session started in a subdirectory picks up the project’s model settings after `git init` in the parent directory. [#613](https://github.com/michael-denyer/pstack-claude/pull/613)
+
+## 0.9.165 - Report authored activity in the requested calendar window
+
+The activity reader selects commits by the configured author's email and local author date, ignores merges, and includes revert targets and short commit bodies.
+
+## 0.9.164 - Collect PR feedback before summarizing it
+
+`get-pr-comments` can now collect inline comments, reviews and discussion with one bundled reader. It retains parent review IDs, replies, thread status and original line references. The reviewer can request the diff hunk for an individual comment.
+
+## 0.9.163 - Pi agents in Orca reuse a lost worktree, and T3 Code agents say when no checkout came back
+
+On Pi with `pi agent host: orca`, the next run of a worktree agent whose `worktree create` gave up, or whose launching pi exited while it ran, now opens its tab in the workspace Orca made anyway. The extension first asks Orca with `worktree show` for the workspace by the name it gives it, `agent-<id>`, and runs `worktree create` only when Orca reports none. That run used to make a second workspace, with a numeric suffix, and leave the first unrecorded. Thanks to @xinlihhh ([#598](https://github.com/michael-denyer/pstack-claude/pull/598)).
+
+On Pi with `pi agent host: t3`, the result of a worktree agent whose thread T3 Code reports no checkout for, or whose thread cannot be read, now says that isolation was asked for but T3 Code did not report a checkout, so the agent may have run in the session thread's folder. A T3 Code that predates `isolation` likely drops it, and the result used to name no checkout and say nothing more. When `stop_agent` lands before the run ends, the extension now waits at most 1 second for the thread's checkout, where it used to wait up to the kill grace, 5 seconds by default, on top of the stop. Thanks to @xinlihhh ([#598](https://github.com/michael-denyer/pstack-claude/pull/598)).
 
 ## 0.9.162 - Antigravity's hook on Windows and subagents on built-in self and research, Pi agents in T3 Code and Orca worktrees
 
