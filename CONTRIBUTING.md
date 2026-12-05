@@ -52,13 +52,15 @@ The generator writes `VERSION` into all five plugin manifests and the Pi `packag
 
 It also copies the four files in `PORTABLE_ASSETS` into the skills-only installation and removes stale generated files. It writes `agents/openai.yaml` into every `principle-*` leaf, which keeps the leaf out of Codex's implicit skill catalog, since Codex ignores `user-invocable`. `NOTICE-skills.md` supplies the notice included with those skills.
 
-Each row of `RUNTIMES`, and `CLAUDE_CODE` beside them, also declares three obligations, and the generator fails when a row leaves one out or declares what the tree does not carry:
+Each row of `RUNTIMES`, and `CLAUDE_CODE` beside them, also declares five obligations, and the generator fails when a row leaves one out or declares what the tree does not carry:
 
 - `windowsHook` says how the session hook runs on Windows: `commandWindows`, `powershell`, `powershell-argv`, `polyglot`, `powershell-polyglot`, `module`, `none` with the reason, or `unknown` with the reason. The generator checks the declared form against the hook source the row names.
 - `sheetReaders` lists each shipped file that reads `pstack-models.md` for the runtime, with either the test file whose `sheetCasesFor` loop runs it or the reason it is exempt. `tests/runtime-obligations.test.mjs` fails a shipped file that names the sheet and is no row's reader.
 - `reflect` names the folder the runtime loads a project skill from, with the words of the mapping file that state it. A mapping file with no `reflect` row cannot state one, so its row declares the folder unknown.
+- `sessionHookOff` says what the session hook does with `session hook: off` in the sheet: `keeps-roles` (drops only the mandate and keeps the sheet note and role lines), `silent`, `drops-mandate`, or `none` with the reason, and names the test file whose `sessionHookOffCases` call runs the hook, plus `windowsCases` where Windows runs it through a command of its own. A hook that injects the sheet's role lines must keep them with the hook off, so the cases fail `silent` and `drops-mandate` for a hook that takes anything from the sheet.
+- `wakeUp` says, for each kind of session, whether it can wake itself after the turn ends: `able`, `unable`, or `unknown` with the reason. Each entry quotes the words that give the answer, and those words must sit on a line of the row's own mapping file that names `loop` or `ScheduleWakeup`; only `CLAUDE_CODE`, which has no mapping file, names the file it quotes. An `able` quote counts the session as able to wake itself, says the wake-up returns to the chat, or says the session schedules its own wake-up; an `unable` or `unknown` quote counts it as unable, so a runtime nothing establishes is held to the safe answer.
 
-Declare a fact as unknown when nothing in the repository establishes it. Do not guess. `bun tools/generate.mjs --check` prints one `unknown:` line for each. `tests/session-hook-windows.test.mjs` and `tests/reflect-destinations.test.mjs` take their cases from the rows, so a new runtime gets them by gaining a row.
+Declare a fact as unknown when nothing in the repository establishes it. Do not guess. `bun tools/generate.mjs --check` prints one `unknown:` line for each. `tests/session-hook-windows.test.mjs` and `tests/reflect-destinations.test.mjs` take their cases from the rows, so a new runtime gets them by gaining a row. So does `tests/mapping-coverage.test.mjs`, which checks every row's mapping file for a row on each Claude term the skills name; a mapping with no row for a term declares why in that file, and the test prints each one as an `unmapped:` line.
 
 The generator rejects missing Markdown links, links outside the skills tree, and instructions to open unreachable files. It checks for stray model names, requires a matching `CHANGES.md` heading, and validates the Codex marketplace and Claude hook paths. It also enforces these rules:
 
@@ -82,6 +84,24 @@ If you touched `plugins/pstack/hooks/`, `copilot-tools.md`, or `setup-pstack`, r
 If you touched the Grok plugin manifest, routing skill, or mapping, run `python3 tests/grok-smoke.py` with Grok Build installed. It uses an isolated home and synthetic local provider to check the routing description and explicit skill content; it does not make real model calls.
 
 If you touched `plugins/pstack/hooks/`, `minimax-tools.md`, or the plugin's manifests, run `tests/minimax-smoke.sh`. It installs `@minimax-ai/code` into a throwaway npm prefix, or uses the `mcode` that `MCODE` names, copies the checkout into a throwaway `MINIMAX_DATA_DIR` as a local plugin, and checks that MiniMax Code reads it through the Claude Code manifest with every skill and agent. It makes no model calls and needs no sign-in.
+
+`tests/runtime-schemas.test.mjs` checks each mapping's Tool actions table against the tools its runtime's own CLI sends the model. `tools/runtime-schema-probe.mjs` records those tools. It runs the CLI headless in a throwaway home against a loopback stub model that answers every request with `DONE`, under each of a few configurations it calls variants, and prints every tool with its parameters and enum values. It makes no model calls and needs no sign-in. The snapshots live in `tools/runtime-schemas/`, one per runtime. In the right-hand cell of each Tool actions row, each backticked name, such as `todo_write`, `todo_write()`, `in-progress` or `"pending"`, must be a tool in the snapshot, or a parameter or enum value of the nearest tool named before it. A backticked `name: value` must name a parameter of that tool, and a value its enum allows. Paths, dotted names, and commands with arguments are not checked. When the check cannot place a token that is not meant as a tool or parameter, such as a shell command or an environment variable, declare it in `tools/runtime-schemas/declared.json` with the runtime, the tool before it (or `null`), and the reason. When the token would be a mistake in other wording, as `run_in_background` is beside `spawn_subagent` in `grok.md`, add a `phrase` the cell must contain, so the exception covers only the wording you checked. The test fails an exception that no longer matches a token. A runtime with no snapshot needs an `unknown` reason there, and `bun tools/runtime-schemas.mjs` prints one `unknown:` line for each. When a runtime updates, or a mapping row names a tool its snapshot lacks, probe the version the mapping describes and commit the snapshot's diff. The Codex CLI is `codex` on the `PATH` or the one the ChatGPT desktop app bundles at `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex`:
+
+```shell
+node tools/runtime-schema-probe.mjs grok ~/.grok/bin/grok > /tmp/grok.json && mv /tmp/grok.json tools/runtime-schemas/grok.json
+node tools/runtime-schema-probe.mjs codex "$(command -v codex)" > /tmp/codex.json && mv /tmp/codex.json tools/runtime-schemas/codex.json
+```
+
+The Antigravity probe runs in a throwaway container, because the CLI installs itself into the home directory. Read the installer before you run it:
+
+```shell
+mkdir -p /tmp/agy-probe
+curl -fsSL https://antigravity.google/cli/install.sh -o /tmp/agy-probe/install.sh
+cp tools/runtime-schema-probe.mjs /tmp/agy-probe/
+COPYFILE_DISABLE=1 tar -C /tmp/agy-probe -cf - install.sh runtime-schema-probe.mjs |
+  docker run --rm -i node:24-bookworm sh -c 'mkdir /w && cd /w && tar -xf - && bash install.sh >&2 && node runtime-schema-probe.mjs agy /root/.local/bin/agy' \
+  > /tmp/agy-probe/agy.json && mv /tmp/agy-probe/agy.json tools/runtime-schemas/agy.json
+```
 
 If you touched `skills/poteto-mode/scripts/`:
 
