@@ -1,214 +1,226 @@
-upstream moved: 16 commit(s), ..46aeee2
+upstream moved: 26 commit(s), ..447775e
 Auto-merging .claude-plugin/marketplace.json
-Auto-merging .github/workflows/ci.yml
-Auto-merging .gitignore
-Auto-merging README.md
 Auto-merging docs/reference.md
 Auto-merging package.json
 Auto-merging plugins/pstack/.claude-plugin/plugin.json
 Auto-merging plugins/pstack/.codex-plugin/plugin.json
 Auto-merging plugins/pstack/.muse-plugin/plugin.json
-Auto-merging plugins/pstack/skills/poteto-mode/SKILL.md
+Auto-merging plugins/pstack/skills/poteto-mode/references/codex-tools.md
 Auto-merging tools/forks.json
 Merge made by the 'ort' strategy.
  .claude-plugin/marketplace.json                    |   2 +-
- .github/ISSUE_TEMPLATE/bug_report.yml              |   1 +
- .github/pull_request_template.md                   |   2 +-
- .github/workflows/ci.yml                           |  31 +-
- .gitignore                                         |   2 +-
- CHANGES.md                                         |  42 +-
- CONTEXT.md                                         |   4 +-
+ CHANGES.md                                         |  16 +
  CONTRIBUTING.md                                    |  24 +-
- NOTICE.md                                          |   2 +-
- README.md                                          |  24 +-
  VERSION                                            |   2 +-
- assets/pstack-overview.png                         | Bin 1444601 -> 1359240 bytes
- changes/agy-ignored-role-lines.md                  |   1 +
- changes/open-pstack-notice-links.md                |   1 +
- changes/pi-live-catalog-refresh.md                 |   1 +
- changes/pi-test-copy-1-8-0.md                      |   1 +
- changes/vibe-powershell-hook.md                    |   1 +
- changes/vibe-windows-home-forms.md                 |   1 +
- docs/reference.md                                  |   9 +-
- installer/lib/bundle.mjs                           |  79 +-
- installer/lib/cli.mjs                              |   6 +-
- installer/lib/harnesses.mjs                        |  35 +-
- installer/lib/steps.mjs                            |   6 +-
- installer/package.json                             |   4 +-
- installer/scripts/stage.mjs                        |  23 +-
+ changes/agy-hook-off-keeps-role-lines.md           |   1 +
+ changes/agy-ignored-role-lines.md                  |   1 -
+ changes/autonomous-run-wake-up-check.md            |   1 +
+ changes/benchmark-checklist-relayed-numbers.md     |   1 +
+ changes/codex-loop-prompt-wake-up-check.md         |   1 +
+ changes/codex-loop-translations.md                 |   4 +
+ changes/codex-wake-up-check.md                     |   4 +
+ changes/copilot-muse-hook-off-keeps-role-lines.md  |   1 +
+ changes/figure-it-out-proven-gates.md              |   1 +
+ changes/grok-spawn-subagent-background.md          |   1 +
+ changes/loop-rows-wake-up-answer.md                |   1 +
+ changes/open-pstack-notice-links.md                |   1 -
+ changes/open-pstack-notice-paths.md                |   4 +
+ changes/pi-live-catalog-refresh.md                 |   1 -
+ changes/pi-omo-shutdown-timers-preview.md          |   1 +
+ changes/pi-rex-host.md                             |   4 +
+ changes/pi-test-copy-1-8-0.md                      |   1 -
+ changes/poteto-mode-compaction-cut.md              |   1 +
+ changes/runtime-schema-check.md                    |   1 +
+ changes/session-hook-off-obligation.md             |   1 +
+ changes/shared-mapping-coverage.md                 |   1 +
+ changes/show-me-your-work-long-runs.md             |   1 +
+ changes/vibe-cmd-hook.md                           |   1 +
+ changes/vibe-powershell-hook.md                    |   1 -
+ changes/vibe-windows-home-forms.md                 |   1 -
+ changes/wake-up-obligation.md                      |   1 +
+ changes/watch-pr-between-jobs-unstarted.md         |   1 +
+ changes/watch-pr-first-queued-job.md               |   4 +
+ docs/pi-equivalence.md                             |   2 +-
+ docs/reference.md                                  |   8 +-
+ installer/package.json                             |   2 +-
+ installer/scripts/stage.mjs                        |   7 +-
  kimi.plugin.json                                   |   2 +-
- package.json                                       |   5 +-
- plugins/bun.lock                                   |  37 +-
- plugins/package.json                               |   7 +-
+ package.json                                       |   4 +-
  plugins/pstack/.antigravity-plugin/plugin.json     |   2 +-
- plugins/pstack/.claude-plugin/plugin.json          |   5 +-
- plugins/pstack/.codex-plugin/plugin.json           |   5 +-
+ plugins/pstack/.claude-plugin/plugin.json          |   4 +-
+ plugins/pstack/.codex-plugin/plugin.json           |   4 +-
  plugins/pstack/.github/plugin/plugin.json          |   2 +-
  plugins/pstack/.grok-plugin/plugin.json            |   2 +-
  plugins/pstack/.muse-plugin/plugin.json            |   2 +-
- plugins/pstack/hooks/agy-context.awk               |  57 +-
- plugins/pstack/hooks/session-start-agy-ignored.md  |   1 +
- plugins/pstack/hooks/session-start-agy-sheet.md    |   1 +
- plugins/pstack/hooks/session-start.ps1             |  24 +-
- plugins/pstack/hooks/session-start.sh              |  55 +-
- plugins/pstack/hooks/vibe-context.awk              |  10 +
+ plugins/pstack/hooks/agy-context.awk               |  21 +-
+ plugins/pstack/hooks/copilot-context.awk           |  36 ++-
+ plugins/pstack/hooks/muse-context.awk              |   8 +-
+ plugins/pstack/hooks/session-start.ps1             |  36 ++-
+ plugins/pstack/hooks/session-start.sh              |  18 +-
  plugins/pstack/package.json                        |   2 +-
- plugins/pstack/pi/index.ts                         |   5 +-
- plugins/pstack/pi/prompt.ts                        |  11 +-
- plugins/pstack/skills/blast-radius/SKILL.md        |  45 +-
- .../pstack/skills/blast-radius/scripts/impact.py   | 194 -----
- plugins/pstack/skills/fix-ci/SKILL.md              |  18 +-
- .../pstack/skills/fix-ci/scripts/diagnostics.mjs   | 100 ---
- plugins/pstack/skills/get-pr-comments/SKILL.md     |  17 +-
- .../skills/get-pr-comments/scripts/feedback.mjs    | 160 ----
- plugins/pstack/skills/poteto-mode/SKILL.md         |   2 +-
- .../poteto-mode/playbooks/worktree-cleanup.md      |   2 +-
- .../skills/poteto-mode/references/agy-tools.md     |  24 +-
- .../skills/poteto-mode/references/vibe-tools.md    |  56 ++
- .../skills/poteto-mode/scripts/.prettierignore     |   3 +
- .../pstack/skills/poteto-mode/scripts/bootstrap.ts | 147 ++--
- .../skills/poteto-mode/scripts/watch-pr/cli.ts     |  11 +-
- .../scripts/watch-pr/cloud-reader.test.ts          |  21 +
- .../poteto-mode/scripts/watch-pr/cloud-reader.ts   |   7 +
- .../scripts/watch-pr/fakes.test-helper.ts          |   6 +
- .../scripts/watch-pr/fresh-install.test.ts         |  74 +-
- .../scripts/watch-pr/github.port.test.ts           |  33 +
- .../skills/poteto-mode/scripts/watch-pr/github.ts  |  48 +-
- .../poteto-mode/scripts/watch-pr/head-checks.ts    |  48 +-
- .../scripts/watch-pr/policy.port.test.ts           | 158 ++++
- .../scripts/watch-pr/replay.port.test.ts           | 264 ++++++
- ...afana-139602-cancelled-suites-beside-green.json | 921 +++++++++++++++++++++
- .../fixtures/grafana-139606-approval-gated.json    |  82 ++
- ...rafana-139612-cancelled-check-beside-green.json | 174 ++++
- .../fixtures/octocat-hello-world-34-no-checks.json |  42 +
- .../poteto-mode/scripts/watch-pr/replay/gh.ts      | 144 ++++
- .../poteto-mode/scripts/watch-pr/replay/harness.ts | 172 ++++
- .../poteto-mode/scripts/watch-pr/replay/heads.json |  73 ++
- .../poteto-mode/scripts/watch-pr/replay/record.ts  | 410 +++++++++
- .../poteto-mode/scripts/watch-pr/replay/watch.ts   |  72 ++
- .../poteto-mode/scripts/watch-pr/shipping-cli.ts   |   4 +-
- .../skills/poteto-mode/scripts/watch-pr/types.ts   |   2 +
- .../poteto-mode/scripts/watch-pr/workflow-runs.ts  |  79 +-
- .../poteto-mode/scripts/watch-pr/wrapper.test.ts   |  18 +-
- .../skills/poteto-mode/scripts/worktree-audit.mjs  |  81 +-
- plugins/pstack/skills/reflect/SKILL.md             |  16 +-
- .../skills/reflect/scripts/find-transcript.mjs     |  20 +-
- .../skills/reflect/scripts/index-transcript.mjs    |  60 ++
- plugins/pstack/skills/setup-pstack/SKILL.md        |   2 +
- .../skills/setup-pstack/references/runtimes.md     |  12 +-
- .../skills/setup-pstack/scripts/read-sheet.sh      |   8 +-
- .../pstack/skills/setup-pstack/scripts/sheet.awk   |   2 +-
- plugins/pstack/skills/swarm/SKILL.md               |   2 +
- plugins/pstack/skills/what-did-i-get-done/SKILL.md |  25 +-
- .../what-did-i-get-done/scripts/activity.mjs       |  59 --
- .../vibe/ai.mistral.vibe/agents/comment-sicko.toml |   5 +
- .../vibe/ai.mistral.vibe/agents/poteto-agent.toml  |   5 +
- ...hermo-nuclear-code-quality-review-subagent.toml |   5 +
- .../agents/thermo-nuclear-review-subagent.toml     |   5 +
- plugins/pstack/vibe/ai.mistral.vibe/hooks.toml     |  23 +
- plugins/pstack/vibe/plugin.json                    |  38 +
- tests/agy.test.mjs                                 |   7 +
- tests/authored-activity.test.mjs                   |  38 -
- tests/blast-impact.test.mjs                        |  41 -
- tests/ci-diagnostics.test.mjs                      |  37 -
- tests/claude-config-dir.test.mjs                   |   3 +-
- tests/find-transcript.test.mjs                     |   3 +-
- tests/generate.test.mjs                            |   7 +-
- tests/get-pr-comments.test.mjs                     | 118 ---
- tests/installer.test.mjs                           | 181 +++-
- tests/omp.test.mjs                                 |   4 +-
- tests/opencode.test.mjs                            |   4 +-
- tests/pi/agents-session.test.mjs                   |   8 +
- tests/pi/harness.mjs                               |   5 +-
- tests/pi/live-harness.mjs                          |   9 +
- tests/pi/live-harness.test.mjs                     |  73 ++
- tests/pi/live.test.mjs                             |   4 +-
- tests/pi/prompt.test.mjs                           |  11 +-
- tests/reflect-destinations.test.mjs                |  80 +-
- tests/reflect-index.test.mjs                       |  79 ++
- tests/release.test.mjs                             | 300 +++++++
- tests/runtime-obligations.test.mjs                 | 292 +++++++
- tests/session-hook-sheets.mjs                      |  17 +
- tests/session-hook-windows.test.mjs                | 370 +++++++--
- tests/session-hook.test.mjs                        | 209 ++++-
- tests/tool-entry-points.test.mjs                   |  11 +-
- tests/vibe.test.mjs                                |  94 +++
- tests/worktree-audit-census.test.mjs               | 437 ++++++++++
- tools/forks.json                                   |  30 +-
- tools/generate.mjs                                 |  94 ++-
- tools/release.mjs                                  | 272 ++++++
- tools/runtimes.mjs                                 | 439 +++++++++-
- tools/sync.mjs                                     |   2 +-
- 128 files changed, 6661 insertions(+), 1156 deletions(-)
- create mode 100644 changes/agy-ignored-role-lines.md
- create mode 100644 changes/open-pstack-notice-links.md
- create mode 100644 changes/pi-live-catalog-refresh.md
- create mode 100644 changes/pi-test-copy-1-8-0.md
- create mode 100644 changes/vibe-powershell-hook.md
- create mode 100644 changes/vibe-windows-home-forms.md
- create mode 100644 plugins/pstack/hooks/session-start-agy-ignored.md
- create mode 100644 plugins/pstack/hooks/session-start-agy-sheet.md
- create mode 100644 plugins/pstack/hooks/vibe-context.awk
- delete mode 100644 plugins/pstack/skills/blast-radius/scripts/impact.py
- delete mode 100644 plugins/pstack/skills/fix-ci/scripts/diagnostics.mjs
- delete mode 100644 plugins/pstack/skills/get-pr-comments/scripts/feedback.mjs
- create mode 100644 plugins/pstack/skills/poteto-mode/references/vibe-tools.md
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay.port.test.ts
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/fixtures/grafana-139602-cancelled-suites-beside-green.json
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/fixtures/grafana-139606-approval-gated.json
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/fixtures/grafana-139612-cancelled-check-beside-green.json
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/fixtures/octocat-hello-world-34-no-checks.json
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/gh.ts
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/harness.ts
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/heads.json
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/record.ts
- create mode 100644 plugins/pstack/skills/poteto-mode/scripts/watch-pr/replay/watch.ts
- create mode 100644 plugins/pstack/skills/reflect/scripts/index-transcript.mjs
- delete mode 100644 plugins/pstack/skills/what-did-i-get-done/scripts/activity.mjs
- create mode 100644 plugins/pstack/vibe/ai.mistral.vibe/agents/comment-sicko.toml
- create mode 100644 plugins/pstack/vibe/ai.mistral.vibe/agents/poteto-agent.toml
- create mode 100644 plugins/pstack/vibe/ai.mistral.vibe/agents/thermo-nuclear-code-quality-review-subagent.toml
- create mode 100644 plugins/pstack/vibe/ai.mistral.vibe/agents/thermo-nuclear-review-subagent.toml
- create mode 100644 plugins/pstack/vibe/ai.mistral.vibe/hooks.toml
- create mode 100644 plugins/pstack/vibe/plugin.json
- delete mode 100644 tests/authored-activity.test.mjs
- delete mode 100644 tests/blast-impact.test.mjs
- delete mode 100644 tests/ci-diagnostics.test.mjs
- delete mode 100644 tests/get-pr-comments.test.mjs
- create mode 100644 tests/pi/live-harness.test.mjs
- create mode 100644 tests/reflect-index.test.mjs
- create mode 100644 tests/release.test.mjs
- create mode 100644 tests/runtime-obligations.test.mjs
- create mode 100644 tests/vibe.test.mjs
- create mode 100644 tests/worktree-audit-census.test.mjs
- create mode 100644 tools/release.mjs
+ plugins/pstack/pi/agents.ts                        |  26 +-
+ plugins/pstack/pi/child.ts                         |  26 +-
+ plugins/pstack/pi/config.ts                        |   2 +
+ plugins/pstack/pi/hc-child.ts                      |   2 +-
+ plugins/pstack/pi/one-shot.ts                      |  21 +-
+ plugins/pstack/pi/orca-child.ts                    |   8 +-
+ plugins/pstack/pi/prompt.ts                        |  14 +-
+ plugins/pstack/pi/rex-child.ts                     | 262 +++++++++++++++
+ plugins/pstack/pi/t3-child.ts                      |  11 +-
+ plugins/pstack/skills/benchmark-checklist/SKILL.md |   4 +-
+ plugins/pstack/skills/figure-it-out/SKILL.md       |   4 +
+ .../skills/poteto-mode/playbooks/autonomous-run.md |   2 +-
+ .../skills/poteto-mode/playbooks/autopilot-full.md |   2 +-
+ .../skills/poteto-mode/playbooks/shipping.md       |   2 +
+ .../skills/poteto-mode/references/agy-tools.md     |   4 +-
+ .../skills/poteto-mode/references/codex-tools.md   |   4 +-
+ .../skills/poteto-mode/references/copilot-tools.md |   6 +-
+ .../skills/poteto-mode/references/dsh-tools.md     |   4 +-
+ .../pstack/skills/poteto-mode/references/grok.md   |   8 +-
+ .../skills/poteto-mode/references/kimi-tools.md    |   4 +-
+ .../skills/poteto-mode/references/minimax-tools.md |   2 +-
+ .../skills/poteto-mode/references/muse-tools.md    |   6 +-
+ .../skills/poteto-mode/references/omp-tools.md     |   4 +-
+ .../poteto-mode/references/opencode-tools.md       |   2 +-
+ .../skills/poteto-mode/references/pi-tools.md      |   5 +-
+ .../skills/poteto-mode/references/vibe-tools.md    |   8 +-
+ .../poteto-mode/scripts/watch-pr/check-suites.ts   |  85 ++++-
+ .../scripts/watch-pr/github.port.test.ts           | 357 ++++++++++++++++++++-
+ .../skills/poteto-mode/scripts/watch-pr/github.ts  |  39 ++-
+ .../poteto-mode/scripts/watch-pr/transport.test.ts |   5 +
+ .../poteto-mode/scripts/watch-pr/workflow-runs.ts  |  15 +
+ .../skills/setup-pstack/references/runtimes.md     |   2 +-
+ plugins/pstack/skills/show-me-your-work/SKILL.md   |   5 +
+ plugins/pstack/vibe/ai.mistral.vibe/hooks.toml     |  12 +-
+ plugins/pstack/vibe/plugin.json                    |   2 +-
+ tests/agy.test.mjs                                 |  20 --
+ tests/codex.test.mjs                               |   9 -
+ tests/copilot.test.mjs                             |  32 +-
+ tests/dsh.test.mjs                                 |  24 --
+ tests/grok.test.mjs                                |  20 +-
+ tests/installer.test.mjs                           |  20 +-
+ tests/kimi.test.mjs                                |  25 +-
+ tests/mapping-coverage.mjs                         |  32 --
+ tests/mapping-coverage.test.mjs                    | 225 +++++++++++++
+ tests/minimax.test.mjs                             |  25 +-
+ tests/muse.test.mjs                                |  24 +-
+ tests/omp.test.mjs                                 |  20 --
+ tests/opencode.test.mjs                            |  20 --
+ tests/pi-package.test.mjs                          |  14 +-
+ tests/pi/agents-launch.test.mjs                    |  49 +++
+ tests/pi/child.test.mjs                            |  44 ++-
+ tests/pi/config.test.mjs                           |   7 +
+ tests/pi/fake-interactive-pi.mjs                   |   7 +-
+ tests/pi/fake-rex.mjs                              |  59 ++++
+ tests/pi/harness.mjs                               |  11 +-
+ tests/pi/orca-child.test.mjs                       |  11 +
+ tests/pi/prompt.test.mjs                           |   9 +
+ tests/pi/rex-child.test.mjs                        | 201 ++++++++++++
+ tests/pi/shutdown-timers.test.mjs                  |  59 ++++
+ tests/pi/t3-child.test.mjs                         |  21 ++
+ tests/pi/timer-recorder.mjs                        |  60 ++++
+ tests/poteto-mode-compaction-cut.test.mjs          |  28 ++
+ tests/runtime-obligations.test.mjs                 | 149 ++++++++-
+ tests/runtime-schemas.test.mjs                     | 138 ++++++++
+ tests/session-hook-off.mjs                         |  66 ++++
+ tests/session-hook-off.test.mjs                    | 173 ++++++++++
+ tests/session-hook-sheets.mjs                      |   6 +-
+ tests/session-hook-windows.test.mjs                | 180 +++++++++--
+ tests/session-hook.test.mjs                        | 109 +++++--
+ tests/skill-rules.test.mjs                         | 272 ++++++++++++++++
+ tests/vibe.test.mjs                                |  26 +-
+ tools/forks.json                                   |  26 +-
+ tools/runtime-schema-probe.mjs                     | 306 ++++++++++++++++++
+ tools/runtime-schemas.mjs                          | 179 +++++++++++
+ tools/runtime-schemas/agy.json                     | 194 +++++++++++
+ tools/runtime-schemas/codex.json                   | 297 +++++++++++++++++
+ tools/runtime-schemas/declared.json                | 121 +++++++
+ tools/runtime-schemas/grok.json                    | 278 ++++++++++++++++
+ tools/runtimes.mjs                                 | 216 ++++++++++++-
+ 129 files changed, 4549 insertions(+), 477 deletions(-)
+ create mode 100644 changes/agy-hook-off-keeps-role-lines.md
+ delete mode 100644 changes/agy-ignored-role-lines.md
+ create mode 100644 changes/autonomous-run-wake-up-check.md
+ create mode 100644 changes/benchmark-checklist-relayed-numbers.md
+ create mode 100644 changes/codex-loop-prompt-wake-up-check.md
+ create mode 100644 changes/codex-loop-translations.md
+ create mode 100644 changes/codex-wake-up-check.md
+ create mode 100644 changes/copilot-muse-hook-off-keeps-role-lines.md
+ create mode 100644 changes/figure-it-out-proven-gates.md
+ create mode 100644 changes/grok-spawn-subagent-background.md
+ create mode 100644 changes/loop-rows-wake-up-answer.md
+ delete mode 100644 changes/open-pstack-notice-links.md
+ create mode 100644 changes/open-pstack-notice-paths.md
+ delete mode 100644 changes/pi-live-catalog-refresh.md
+ create mode 100644 changes/pi-omo-shutdown-timers-preview.md
+ create mode 100644 changes/pi-rex-host.md
+ delete mode 100644 changes/pi-test-copy-1-8-0.md
+ create mode 100644 changes/poteto-mode-compaction-cut.md
+ create mode 100644 changes/runtime-schema-check.md
+ create mode 100644 changes/session-hook-off-obligation.md
+ create mode 100644 changes/shared-mapping-coverage.md
+ create mode 100644 changes/show-me-your-work-long-runs.md
+ create mode 100644 changes/vibe-cmd-hook.md
+ delete mode 100644 changes/vibe-powershell-hook.md
+ delete mode 100644 changes/vibe-windows-home-forms.md
+ create mode 100644 changes/wake-up-obligation.md
+ create mode 100644 changes/watch-pr-between-jobs-unstarted.md
+ create mode 100644 changes/watch-pr-first-queued-job.md
+ create mode 100644 plugins/pstack/pi/rex-child.ts
+ delete mode 100644 tests/codex.test.mjs
+ delete mode 100644 tests/mapping-coverage.mjs
+ create mode 100644 tests/mapping-coverage.test.mjs
+ create mode 100755 tests/pi/fake-rex.mjs
+ create mode 100644 tests/pi/rex-child.test.mjs
+ create mode 100644 tests/pi/shutdown-timers.test.mjs
+ create mode 100644 tests/pi/timer-recorder.mjs
+ create mode 100644 tests/poteto-mode-compaction-cut.test.mjs
+ create mode 100644 tests/runtime-schemas.test.mjs
+ create mode 100644 tests/session-hook-off.mjs
+ create mode 100644 tests/session-hook-off.test.mjs
+ create mode 100644 tools/runtime-schema-probe.mjs
+ create mode 100644 tools/runtime-schemas.mjs
+ create mode 100644 tools/runtime-schemas/agy.json
+ create mode 100644 tools/runtime-schemas/codex.json
+ create mode 100644 tools/runtime-schemas/declared.json
+ create mode 100644 tools/runtime-schemas/grok.json
 fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json
 bun install v1.3.14 (0d9b296a)
 
 + typebox@1.3.34
 
-1 package installed [77.00ms]
+1 package installed [105.00ms]
 ok: 88 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, runtime obligations, plugin layout, agent frontmatter, and hooks pass their checks
 unknown: Claude Code: windowsHook: the hook's one command starts a .sh script; nothing here says which shell Claude Code runs a plugin hook with on Windows
 unknown: Muse: reflect: muse-tools.md sends other skills' project copies to `.agents/skills/`, but its reflect row names no folder and nothing says whether Muse loads `.claude/skills/`
+unknown: Muse: wakeUp: any session: muse-tools.md does not say whether a `cron_create` run or a `monitor` event reaches this session after the turn ends
 unknown: MiniMax Code: windowsHook: MiniMax Code runs the Claude Code hooks file, whose command starts a .sh script; nothing here says how MiniMax Code runs it on Windows
 unknown: Antigravity: reflect: agy-tools.md's reflect row names no destination; its general sentence that project skills load from `.agents/skills/` (or `.claude/skills/` when registered) does not say where reflect's copy goes
+unknown: Antigravity: wakeUp: any session: agy-tools.md does not say whether the `schedule` tool's `Prompt` runs in this session
 unknown: Kimi Code CLI: reflect: kimi-tools.md has no reflect row: its tool table names `.kimi-code/skills/` and `.agents/skills/` for project skills, and nobody has checked that Kimi loads a reflect copy placed there
+unknown: Kimi Code CLI: wakeUp: any session: kimi-tools.md calls `CronCreate` a one-time wake-up, but nothing says the task's `prompt` returns to this session
 unknown: Grok Build: reflect: grok.md has no reflect row and names no folder Grok Build loads project skills from
 unknown: DeepSeek Harness: reflect: dsh-tools.md has no reflect row and names no folder DeepSeek Harness loads project skills from
+unknown: DeepSeek Harness: wakeUp: any session: dsh-tools.md does not show that a `schedule_create` run returns to this session
 unknown: OpenCode 2: reflect: opencode-tools.md calls `.claude/skills/` a Claude-specific path that proves no load, and names no folder OpenCode loads an edited skill from
+unknown: OpenCode 2: wakeUp: a session with `schedule_create` alone: nothing shows that a `schedule_create` run returns to the session
 unknown: Vibe: reflect: vibe-tools.md's reflect row covers transcripts only, and the file names no folder Vibe loads project skills from
 ok: 88 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, runtime obligations, plugin layout, agent frontmatter, and hooks pass their checks
 unknown: Claude Code: windowsHook: the hook's one command starts a .sh script; nothing here says which shell Claude Code runs a plugin hook with on Windows
 unknown: Muse: reflect: muse-tools.md sends other skills' project copies to `.agents/skills/`, but its reflect row names no folder and nothing says whether Muse loads `.claude/skills/`
+unknown: Muse: wakeUp: any session: muse-tools.md does not say whether a `cron_create` run or a `monitor` event reaches this session after the turn ends
 unknown: MiniMax Code: windowsHook: MiniMax Code runs the Claude Code hooks file, whose command starts a .sh script; nothing here says how MiniMax Code runs it on Windows
 unknown: Antigravity: reflect: agy-tools.md's reflect row names no destination; its general sentence that project skills load from `.agents/skills/` (or `.claude/skills/` when registered) does not say where reflect's copy goes
+unknown: Antigravity: wakeUp: any session: agy-tools.md does not say whether the `schedule` tool's `Prompt` runs in this session
 unknown: Kimi Code CLI: reflect: kimi-tools.md has no reflect row: its tool table names `.kimi-code/skills/` and `.agents/skills/` for project skills, and nobody has checked that Kimi loads a reflect copy placed there
+unknown: Kimi Code CLI: wakeUp: any session: kimi-tools.md calls `CronCreate` a one-time wake-up, but nothing says the task's `prompt` returns to this session
 unknown: Grok Build: reflect: grok.md has no reflect row and names no folder Grok Build loads project skills from
 unknown: DeepSeek Harness: reflect: dsh-tools.md has no reflect row and names no folder DeepSeek Harness loads project skills from
+unknown: DeepSeek Harness: wakeUp: any session: dsh-tools.md does not show that a `schedule_create` run returns to this session
 unknown: OpenCode 2: reflect: opencode-tools.md calls `.claude/skills/` a Claude-specific path that proves no load, and names no folder OpenCode loads an edited skill from
+unknown: OpenCode 2: wakeUp: a session with `schedule_create` alone: nothing shows that a `schedule_create` run returns to the session
 unknown: Vibe: reflect: vibe-tools.md's reflect row covers transcripts only, and the file names no folder Vibe loads project skills from
 ok: local markdown links stay inside plugins/pstack/skills
 ok: no prose in plugins/pstack/skills points at a path outside it
