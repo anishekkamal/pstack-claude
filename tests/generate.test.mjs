@@ -139,31 +139,59 @@ describe("regions", () => {
     expect(applyRegions("plugins/pstack/skills/other/SKILL.md", text, models)).toBe(text);
   });
 
+  test("a generated runtime sentence needs its own anchor", () => {
+    const file = "plugins/pstack/skills/setup-pstack/references/runtimes.md";
+    const text = readFileSync(join(repoRoot, file), "utf8")
+      .replace(/The `session hook` line applies to [^.]+\./, "Only Claude Code supports the `session hook` line.");
+    expect(() => applyRegions(file, text, models)).toThrow(/no anchor for the session hook runtime list/);
+  });
+
+  test("regenerating a runtime sentence keeps the prose that follows it", () => {
+    const file = "plugins/pstack/skills/setup-pstack/references/runtimes.md";
+    const text = readFileSync(join(repoRoot, file), "utf8")
+      .replace(/The `session hook` line applies to [^.]+\./, "The `session hook` line applies to the Claude Code plugins and to the pstack Pi extension. Ask before changing the sheet.");
+    const stamped = applyRegions(file, text, models);
+    expect(stamped).toContain("Vibe plugins and to the pstack Pi extension. Ask before changing the sheet.");
+  });
+
+  test("regenerating the README runtime list preserves following sentences", () => {
+    const file = "README.md";
+    const source = readFileSync(join(repoRoot, file), "utf8");
+    const text = source.replace(
+      /^(pstack provides automatic routing on ).+?(?= The runtimes deliver)/m,
+      "$1Claude Code and OpenCode 2.5. Consult its mapping before enabling the hook.",
+    );
+    expect(text).not.toBe(source);
+    const stamped = applyRegions(file, text, models);
+    expect(stamped).toContain("and Vibe. Consult its mapping before enabling the hook. The runtimes deliver");
+  });
+
   test("setup-pstack override sheet scopes PSTACK_SESSION_HOOK=off to the runtimes that honor it", () => {
     const file = "plugins/pstack/skills/setup-pstack/SKILL.md";
     const stamped = applyRegions(file, readFileSync(join(repoRoot, file), "utf8"), models);
     const sheet = spanned(fenceUnder("Write the override sheet", "markdown"), lines(stamped))?.join("\n") ?? "";
     expect(sheet).not.toContain("leaves it on unless the environment sets `PSTACK_SESSION_HOOK=off`");
     expect(sheet).toContain("`session hook: off` stops the supported runtime's pstack routing hook from injecting the poteto-mode mandate; any other value, or no line, leaves it on.");
-    expect(sheet).toContain("Setting `PSTACK_SESSION_HOOK=off` in the environment also keeps the hook off on Claude Code, and on Codex, GitHub Copilot, Muse, and Antigravity when the runtime passes the variable to its hooks;");
-    expect(sheet).toContain("MiniMax Code passes its hooks a fixed set of variables, and the OMP, OpenCode, and Pi plugins read only the sheet.");
+    expect(sheet).toContain("Setting `PSTACK_SESSION_HOOK=off` in the environment also keeps the hook off on Claude Code, and on Codex, GitHub Copilot, Muse, Antigravity, and Vibe when the runtime passes the variable to its hooks;");
+    expect(sheet).toContain("MiniMax Code passes its hooks a fixed set of variables, and the Pi, OMP, and OpenCode 2 plugins read only the sheet.");
   });
 
   test("setup-pstack steps 4 and 8 scope the PSTACK_SESSION_HOOK claim to the runtimes that honor it", () => {
     const text = readFileSync(join(repoRoot, "plugins/pstack/skills/setup-pstack/SKILL.md"), "utf8");
     const step8 = text.slice(text.indexOf("### 8. Confirm"), text.indexOf("### 9."));
     expect(step8).not.toContain("When `PSTACK_SESSION_HOOK` is `off` in the environment, say");
-    expect(step8).toContain("on Claude Code, or on Codex, GitHub Copilot, Muse, or Antigravity when the runtime passes the variable to its hooks, say that it keeps the hook off over the sheet.");
-    expect(step8).toContain("MiniMax Code passes its hooks a fixed set of variables, and the OMP, OpenCode, and Pi plugins read only the sheet, so do not report it there.");
+    expect(step8).toContain("on Claude Code, or on Codex, GitHub Copilot, Muse, Antigravity, or Vibe when the runtime passes the variable to its hooks, say that it keeps the hook off over the sheet.");
+    expect(step8).toContain("MiniMax Code passes its hooks a fixed set of variables, and the Pi, OMP, and OpenCode 2 plugins read only the sheet, so do not report it there.");
     expect(text).not.toContain("An environment that sets `PSTACK_SESSION_HOOK=off` keeps the hook off whatever the sheet says.");
-    expect(text).toContain("On Claude Code, and on Codex, GitHub Copilot, Muse, and Antigravity when the runtime passes the variable to its hooks, an environment that sets `PSTACK_SESSION_HOOK=off` keeps the hook off whatever the sheet says.");
+    expect(text).toContain("On Claude Code, and on Codex, GitHub Copilot, Muse, Antigravity, and Vibe when the runtime passes the variable to its hooks, an environment that sets `PSTACK_SESSION_HOOK=off` keeps the hook off whatever the sheet says.");
   });
 });
 
 describe("runtime model names", () => {
-  test("each runtime's mapping file owns a stamped Model names section", () => {
+  test("each runtime's mapping file owns a stamped Model names section (and Wake-up verdicts when opted in)", () => {
     for (const runtime of RUNTIMES) {
-      expect(regions(models).filter((r) => r.file === runtime.tools).map((r) => r.name)).toEqual(["Model names section"]);
+      const expected = runtime.stampWakeUp ? ["Model names section", "Wake-up verdicts subsection"] : ["Model names section"];
+      expect(regions(models).filter((r) => r.file === runtime.tools).map((r) => r.name)).toEqual(expected);
     }
   });
 
@@ -593,6 +621,44 @@ describe("plan, changes, apply", () => {
 
   test("the working tree is what the plan says", () => {
     expect(changes(repoRoot, plan(repoRoot))).toEqual([]);
+  });
+
+  test("plan rejects a malformed source routing block", () => {
+    const root = repoCopy();
+    const file = "plugins/pstack/hooks/session-start-context.md";
+    const path = join(root, file);
+    writeFileSync(path, readFileSync(path, "utf8").replace("It routes", "This routes"));
+    expect(() => plan(root)).toThrow(`${file}: missing shared routing criteria block to stamp`);
+  });
+
+  test("plan regenerates a newly discovered Build mandate copy", () => {
+    const root = repoCopy();
+    const dir = "plugins/pstack/hooks";
+    const file = `${dir}/session-start-example.md`;
+    const template = readFileSync(join(root, dir, "session-start-agy.md"), "utf8");
+    writeFileSync(join(root, file), template.replace(/^- it involves .+$/m, "- a stale criterion"));
+    const intended = plan(root);
+    expect(changes(root, intended)).toContainEqual({ kind: "write", path: file });
+    expect(intended.files[file]).toBe(template);
+  });
+
+  test("plan rejects a known mandate copy that loses its introductory anchor", () => {
+    const root = repoCopy();
+    const file = "plugins/pstack/hooks/session-start-agy.md";
+    const path = join(root, file);
+    writeFileSync(path, readFileSync(path, "utf8").replace("when a task meets any of these:", "for these tasks:"));
+    expect(() => plan(root)).toThrow(`${file}: missing shared routing criteria block to stamp`);
+  });
+
+  test("the build rejects swapped Vibe and Antigravity install profiles", () => {
+    const root = repoCopy();
+    for (const [id, install] of [["vibe", "agy"], ["agy", "vibe"]]) {
+      const file = join(root, "tools/harnesses", `${id}.mjs`);
+      writeFileSync(file, readFileSync(file, "utf8").replace(`install: "${id}"`, `install: "${install}"`));
+    }
+    const result = spawnSync(process.execPath, [join(root, "tools/generate.mjs"), "--check"], { encoding: "utf8" });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/Vibe.*profile "agy".*overlay/);
   });
 
   test("a manifestless DSH runtime still gets mapping regions while both manifest loops skip it", () => {
