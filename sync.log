@@ -1,77 +1,105 @@
-upstream moved: 2 commit(s), ..12c3120
+upstream moved: 4 commit(s), ..5573a13
 Auto-merging .claude-plugin/marketplace.json
+Auto-merging README.md
+Auto-merging docs/reference.md
 Auto-merging package.json
 Auto-merging plugins/pstack/.claude-plugin/plugin.json
 Auto-merging plugins/pstack/.codex-plugin/plugin.json
 Auto-merging plugins/pstack/.muse-plugin/plugin.json
+Auto-merging plugins/pstack/skills/poteto-mode/references/codex-tools.md
 Merge made by the 'ort' strategy.
- .claude-plugin/marketplace.json                    |  2 +-
- CHANGES.md                                         | 46 ++++++++++++++++++++++
- VERSION                                            |  2 +-
- changes/agy-hook-off-keeps-role-lines.md           |  1 -
- changes/autonomous-run-wake-up-check.md            |  1 -
- changes/benchmark-checklist-relayed-numbers.md     |  1 -
- changes/codex-loop-prompt-wake-up-check.md         |  1 -
- changes/codex-loop-translations.md                 |  4 --
- changes/codex-wake-up-check.md                     |  4 --
- changes/copilot-muse-hook-off-keeps-role-lines.md  |  1 -
- changes/figure-it-out-proven-gates.md              |  1 -
- changes/grok-spawn-subagent-background.md          |  1 -
- changes/loop-rows-wake-up-answer.md                |  1 -
- changes/open-pstack-notice-paths.md                |  4 --
- changes/pi-omo-shutdown-timers-preview.md          |  1 -
- changes/pi-rex-host.md                             |  4 --
- changes/poteto-mode-compaction-cut.md              |  1 -
- changes/runtime-schema-check.md                    |  1 -
- changes/session-hook-off-obligation.md             |  1 -
- changes/shared-mapping-coverage.md                 |  1 -
- changes/show-me-your-work-long-runs.md             |  1 -
- changes/vibe-cmd-hook.md                           |  1 -
- changes/wake-up-obligation.md                      |  1 -
- changes/watch-pr-between-jobs-unstarted.md         |  1 -
- changes/watch-pr-first-queued-job.md               |  4 --
- installer/package.json                             |  2 +-
- kimi.plugin.json                                   |  2 +-
- package.json                                       |  4 +-
- plugins/pstack/.antigravity-plugin/plugin.json     |  2 +-
- plugins/pstack/.claude-plugin/plugin.json          |  4 +-
- plugins/pstack/.codex-plugin/plugin.json           |  4 +-
- plugins/pstack/.github/plugin/plugin.json          |  2 +-
- plugins/pstack/.grok-plugin/plugin.json            |  2 +-
- plugins/pstack/.muse-plugin/plugin.json            |  2 +-
- plugins/pstack/package.json                        |  2 +-
- .../poteto-mode/scripts/watch-pr/cli.port.test.ts  | 45 +++++++++++++++++++++
- plugins/pstack/vibe/plugin.json                    |  2 +-
- 37 files changed, 107 insertions(+), 53 deletions(-)
- delete mode 100644 changes/agy-hook-off-keeps-role-lines.md
- delete mode 100644 changes/autonomous-run-wake-up-check.md
- delete mode 100644 changes/benchmark-checklist-relayed-numbers.md
- delete mode 100644 changes/codex-loop-prompt-wake-up-check.md
- delete mode 100644 changes/codex-loop-translations.md
- delete mode 100644 changes/codex-wake-up-check.md
- delete mode 100644 changes/copilot-muse-hook-off-keeps-role-lines.md
- delete mode 100644 changes/figure-it-out-proven-gates.md
- delete mode 100644 changes/grok-spawn-subagent-background.md
- delete mode 100644 changes/loop-rows-wake-up-answer.md
- delete mode 100644 changes/open-pstack-notice-paths.md
- delete mode 100644 changes/pi-omo-shutdown-timers-preview.md
- delete mode 100644 changes/pi-rex-host.md
- delete mode 100644 changes/poteto-mode-compaction-cut.md
- delete mode 100644 changes/runtime-schema-check.md
- delete mode 100644 changes/session-hook-off-obligation.md
- delete mode 100644 changes/shared-mapping-coverage.md
- delete mode 100644 changes/show-me-your-work-long-runs.md
- delete mode 100644 changes/vibe-cmd-hook.md
- delete mode 100644 changes/wake-up-obligation.md
- delete mode 100644 changes/watch-pr-between-jobs-unstarted.md
- delete mode 100644 changes/watch-pr-first-queued-job.md
+ .claude-plugin/marketplace.json                    |    2 +-
+ CHANGES.md                                         |    8 +
+ CONTRIBUTING.md                                    |    6 +-
+ README.md                                          |   35 +-
+ VERSION                                            |    2 +-
+ docs/reference.md                                  |    4 +-
+ installer/lib/harnesses.mjs                        |   53 +-
+ installer/package.json                             |    2 +-
+ kimi.plugin.json                                   |    2 +-
+ package.json                                       |    4 +-
+ plugins/bun.lock                                   |    5 +-
+ plugins/package.json                               |    3 +
+ plugins/pstack/.antigravity-plugin/plugin.json     |    2 +-
+ plugins/pstack/.claude-plugin/plugin.json          |    4 +-
+ plugins/pstack/.codex-plugin/plugin.json           |    4 +-
+ plugins/pstack/.github/plugin/plugin.json          |    2 +-
+ plugins/pstack/.grok-plugin/plugin.json            |    2 +-
+ plugins/pstack/.muse-plugin/plugin.json            |    2 +-
+ plugins/pstack/hooks/agy-context.awk               |   24 +-
+ plugins/pstack/hooks/copilot-context.awk           |   26 +-
+ plugins/pstack/hooks/json.awk                      |   21 +
+ plugins/pstack/hooks/session-start.ps1             |   27 +-
+ plugins/pstack/hooks/session-start.sh              |   65 +-
+ plugins/pstack/hooks/vibe-context.awk              |    6 +-
+ plugins/pstack/lib/model-sheet.d.mts               |    5 +
+ plugins/pstack/lib/model-sheet.mjs                 |   47 +
+ plugins/pstack/omp/index.mjs                       |   11 +-
+ plugins/pstack/opencode/index.js                   |   11 +-
+ plugins/pstack/package.json                        |    2 +-
+ plugins/pstack/pi/config.ts                        |   27 +-
+ .../skills/poteto-mode/references/codex-tools.md   |   12 +-
+ plugins/pstack/skills/setup-pstack/SKILL.md        |    6 +-
+ .../skills/setup-pstack/references/runtimes.md     |    2 +-
+ .../skills/setup-pstack/scripts/read-sheet.sh      |   16 +-
+ plugins/pstack/vibe/plugin.json                    |    2 +-
+ tests/generate.test.mjs                            |   80 +-
+ tests/installer.test.mjs                           |  101 +-
+ tests/issue-template.test.mjs                      |   23 +-
+ tests/runtime-obligations.test.mjs                 |   34 +-
+ tests/runtime-packaging.test.mjs                   |    3 +
+ tests/runtime-schemas.test.mjs                     |   86 +-
+ tests/session-hook-sheets.mjs                      |    2 +
+ tests/session-hook.test.mjs                        |    9 +-
+ tests/sync.test.mjs                                |    5 +-
+ tools/generate.mjs                                 |  218 +++-
+ tools/harnesses/agy.mjs                            |  112 ++
+ tools/harnesses/claude.mjs                         |   34 +
+ tools/harnesses/codex.mjs                          |   95 ++
+ tools/harnesses/copilot.mjs                        |  130 ++
+ tools/harnesses/dsh.mjs                            |   42 +
+ tools/harnesses/grok.mjs                           |   52 +
+ tools/harnesses/kimi.mjs                           |   53 +
+ tools/harnesses/minimax.mjs                        |   72 ++
+ tools/harnesses/muse.mjs                           |  136 ++
+ tools/harnesses/obligations.mjs                    |  290 +++++
+ tools/harnesses/omp.mjs                            |   48 +
+ tools/harnesses/opencode.mjs                       |   59 +
+ tools/harnesses/pi.mjs                             |   99 ++
+ tools/harnesses/shared.mjs                         |   68 +
+ tools/harnesses/vibe.mjs                           |  122 ++
+ tools/runtime-schema-probe.mjs                     |   62 +-
+ tools/runtime-schemas.mjs                          |  122 +-
+ tools/runtime-schemas/agy.json                     |    1 +
+ tools/runtime-schemas/codex.json                   |    1 +
+ tools/runtime-schemas/declared.json                |   73 +-
+ tools/runtime-schemas/grok.json                    |    1 +
+ tools/runtimes.mjs                                 | 1312 ++------------------
+ 67 files changed, 2439 insertions(+), 1558 deletions(-)
+ create mode 100644 plugins/pstack/lib/model-sheet.d.mts
+ create mode 100644 plugins/pstack/lib/model-sheet.mjs
+ create mode 100644 tools/harnesses/agy.mjs
+ create mode 100644 tools/harnesses/claude.mjs
+ create mode 100644 tools/harnesses/codex.mjs
+ create mode 100644 tools/harnesses/copilot.mjs
+ create mode 100644 tools/harnesses/dsh.mjs
+ create mode 100644 tools/harnesses/grok.mjs
+ create mode 100644 tools/harnesses/kimi.mjs
+ create mode 100644 tools/harnesses/minimax.mjs
+ create mode 100644 tools/harnesses/muse.mjs
+ create mode 100644 tools/harnesses/obligations.mjs
+ create mode 100644 tools/harnesses/omp.mjs
+ create mode 100644 tools/harnesses/opencode.mjs
+ create mode 100644 tools/harnesses/pi.mjs
+ create mode 100644 tools/harnesses/shared.mjs
+ create mode 100644 tools/harnesses/vibe.mjs
 fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json
 bun install v1.3.14 (0d9b296a)
 
 + typebox@1.3.34
 
-1 package installed [84.00ms]
-ok: 88 generated files current
+1 package installed [142.00ms]
+ok: 96 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, runtime obligations, plugin layout, agent frontmatter, and hooks pass their checks
 unknown: Claude Code: windowsHook: the hook's one command starts a .sh script; nothing here says which shell Claude Code runs a plugin hook with on Windows
 unknown: Muse: reflect: muse-tools.md sends other skills' project copies to `.agents/skills/`, but its reflect row names no folder and nothing says whether Muse loads `.claude/skills/`
@@ -87,7 +115,7 @@ unknown: DeepSeek Harness: wakeUp: any session: dsh-tools.md does not show that 
 unknown: OpenCode 2: reflect: opencode-tools.md calls `.claude/skills/` a Claude-specific path that proves no load, and names no folder OpenCode loads an edited skill from
 unknown: OpenCode 2: wakeUp: a session with `schedule_create` alone: nothing shows that a `schedule_create` run returns to the session
 unknown: Vibe: reflect: vibe-tools.md's reflect row covers transcripts only, and the file names no folder Vibe loads project skills from
-ok: 88 generated files current
+ok: 96 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, runtime obligations, plugin layout, agent frontmatter, and hooks pass their checks
 unknown: Claude Code: windowsHook: the hook's one command starts a .sh script; nothing here says which shell Claude Code runs a plugin hook with on Windows
 unknown: Muse: reflect: muse-tools.md sends other skills' project copies to `.agents/skills/`, but its reflect row names no folder and nothing says whether Muse loads `.claude/skills/`
