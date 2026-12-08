@@ -38,13 +38,14 @@ Find each skill's instructions in the [skills tree](../plugins/pstack/skills/).
 | `/setup-pstack` | configure pstack per-role model choices |
 | `/poteto-help` | answer a question about pstack with the prompt to send and the file the answer came from |
 | `/unslop` | clean up writing by removing AI tells |
+| `/no-prose` | audit agent instructions, turn enforceable rules into checks, and test which remaining instructions help |
 | `/no-comments` | strip comments before review, fix the accepted findings, encode claimed constraints |
 | `/create-verification-skill` | generate a project-local verification skill and feature map |
 | `/verify-web` | drive the running web app over Chrome DevTools Protocol, capture evidence and perf captures, return a verdict; `control init` sets a repo up |
 | `/maintain-verification-skill` | re-sync a drifted verification skill and its feature map |
 | `/create-formal-verification-skill` | generate a project-local skill that formally verifies one high-risk property |
 | `/maintain-formal-verification-skill` | re-sync a formal verification after the code it covers changed |
-| `/statechart` | check a TLA+ model and draw it as a Mermaid statechart, with the shortest path to each state that breaks a rule |
+| `/statechart` | draw a TLA+ model and its shortest bug paths, or chart a Lean 4 theorem and identify proof gaps and custom axioms |
 | `/deslop` | deslop a diff before commit |
 | `/babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 | `/thermo-nuclear-review` | audit a branch's changes for bugs, breakage, security issues, devex regressions, and feature-gate leaks |
@@ -76,6 +77,7 @@ All runtimes share [one skills tree](../plugins/pstack/skills/). A skills-only i
 | Prime Agent | Its documentation describes shared-directory discovery; it has not been tested in a live session. Choose tools and models through Prime's configuration. |
 | OpenCode 2 | Add the checkout's `plugins/pstack/opencode` directory to OpenCode's `plugins` array, or install the repository as a Git package with `opencode plugin add`. The native plugin registers bundled skills under `pstack-` IDs, registers the bundled agents as subagents under their Claude Code names, such as `pstack:poteto-agent`, and injects routing in root sessions. On 2.3.2, `opencode debug agents` lists the four agents; a subagent dispatch to one has not been run against a model. Explicit activation and routing were tested on 2.2.5 with a synthetic loopback provider; CLI delegation was previously verified on 2.0.30. Real model behavior for this plugin remains untested. See the [OpenCode mapping](../plugins/pstack/skills/poteto-mode/references/opencode-tools.md). |
 | Vibe | Install with `npx open-pstack --only vibe` or `node installer/bin/open-pstack.mjs --only vibe` from a checkout (the installer and session-start hook expand a leading `~` in `VIBE_HOME` and ignore any other relative value, falling back to `~/.vibe`). The installer stages `plugins/pstack` into `${VIBE_HOME:-~/.vibe}/plugins/pstack` and overlays `vibe/plugin.json` and `vibe/ai.mistral.vibe/` at the root, because Vibe's native plugin format needs its manifest at the plugin root. The plugin registers each skill as `pstack:<name>`, adds the poteto-mode mandate through a `session_start` hook, and loads the four bundled agents as subagent configurations. The [Vibe mapping](../plugins/pstack/skills/poteto-mode/references/vibe-tools.md) translates Claude tools, subagents, transcripts, and model roles. On Vibe 3.2.0, a headless session received the mandate and listed `pstack:poteto-agent` and `pstack:comment-sicko` as subagent configurations. |
+| Freehand | Run `open-pstack --only freehand` and enter `/poteto-mode` in a fresh session. The [Freehand mapping](../plugins/pstack/skills/poteto-mode/references/freehand-tools.md) covers the shell-based tools and session model settings. On Freehand 0.1.3 for macOS, the CLI discovered the installed skills and invoked `/poteto-mode` against a loopback provider. |
 | Gemini CLI | Its documentation describes shared-directory discovery; it has not been tested in a live session. Use `/skills list` to check discovery and `/skills reload` after changes. |
 
 These checks cover skill discovery. Delegation remains unverified on Prime Agent and Gemini CLI, as do their multi-model workflows. On those runtimes, agents must adapt Claude-specific tools, models, and configuration. Each mapping applies only to its runtime.
@@ -114,7 +116,7 @@ Harnesses that install from a local path get the plugin copy that ships with `op
 
 The staged copy matches the installer's version, so upgrade the installer before rerunning it. Rerunning `claude plugin install` reports pstack as already installed and leaves its version unchanged. Update plugins that a harness installed through that harness's own update command.
 
-To uninstall, remove pstack from each harness with its own command. Remove the links in `~/.agents/skills` that point into the staged copy, then delete `~/.local/share/open-pstack`. Finally run `npm uninstall -g open-pstack` or `brew uninstall open-pstack`.
+To uninstall, remove pstack from each harness with its own command. Remove the links in `~/.agents/skills` and each installed Freehand skills directory (`~/.freehand/skills` or `$FREEHAND_HOME/skills`) that point into the staged copy, then delete `~/.local/share/open-pstack`. Finally run `npm uninstall -g open-pstack` or `brew uninstall open-pstack`.
 
 ### Install with the skills CLI
 
@@ -185,7 +187,7 @@ The Muse build is a native Muse plugin bundle rooted at `plugins/pstack/`. Its [
 
 Install from a clone as the [README](../README.md) shows, then approve the plugin. Muse runs third-party hooks and agent definitions only after `muse plugins approve pstack`; until then the skills work on request and nothing routes automatically. Once approved, the hook prints the [Muse routing instruction](../plugins/pstack/hooks/session-start-muse.md) as plain additional context, plus the saved role lines from `${XDG_CONFIG_HOME:-~/.config}/muse/pstack-models.md` when the sheet has any. Only known role lines whose entries are model IDs or aliases reach the context, rebuilt from their checked values. `session hook: off` in the sheet leaves out the routing instruction and still injects the saved role lines, since nothing else tells the agent to read the sheet.
 
-Muse caps its skill catalog at 32 KB, so with pstack's 68 skills installed it compacts descriptions to fit; no skill id is dropped, and every skill still loads by name. The plugin's four `agents/` files register as Muse agent definitions under scoped ids such as `pstack/poteto-agent`, so poteto-mode's dispatches resolve as written, through the Muse mapping. A role's effort suffix passes as a Workflow child's `effort`, the Muse form of the dispatch effort field every runtime now uses. The Muse block of `models.json` gives a Muse model per tier; `subagent_spawn` takes a definition rather than a model, so per-role models apply where the dispatch takes one (a Workflow child's `model`), and the mapping says so. The `typescript-best-practices` skill's `paths` frontmatter is metadata on Muse, so `muse skills validate` reports it as an unsupported-field warning while the skill stays valid.
+Muse caps its skill catalog at 32 KB, so with pstack's 69 skills installed it compacts descriptions to fit; no skill id is dropped, and every skill still loads by name. The plugin's four `agents/` files register as Muse agent definitions under scoped ids such as `pstack/poteto-agent`, so poteto-mode's dispatches resolve as written, through the Muse mapping. A role's effort suffix passes as a Workflow child's `effort`, the Muse form of the dispatch effort field every runtime now uses. The Muse block of `models.json` gives a Muse model per tier; `subagent_spawn` takes a definition rather than a model, so per-role models apply where the dispatch takes one (a Workflow child's `model`), and the mapping says so. The `typescript-best-practices` skill's `paths` frontmatter is metadata on Muse, so `muse skills validate` reports it as an unsupported-field warning while the skill stays valid.
 
 Update an installed copy after a `git pull` with `muse plugins update pstack`, and re-approve when Muse asks, since approval is pinned to the hook and agent definitions it first saw. Remove it with `muse plugins remove pstack`.
 
@@ -260,7 +262,7 @@ CI also checks shell scripts, workflows, Markdown, relative links, and the bundl
 
 ### Port scope and attribution
 
-The skill tree is synced against upstream `ca782ed` (v0.15.48). The thermos skills and agents are synced against `118e73b` (thermos 1.0.0).
+The skill tree is synced against upstream `b87eb86` (v0.15.51). The thermos skills and agents are synced against `118e73b` (thermos 1.0.0).
 
 This repository ports Lauren Tan's pstack from Cursor to Claude Code and shares the skills with other runtimes. It includes six cursor-team-kit skills, the three thermos skills with their two review subagents, and an independently authored `babysit` skill. The port supplies Claude Code plugin registration and routing, Codex manifests, the Codex tool mapping, the Pi package, extension, and tool mapping, the GitHub Copilot hooks and tool mapping, and the Muse native plugin, routing hook, and tool mapping.
 
