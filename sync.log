@@ -1,262 +1,27 @@
-upstream moved: 5 commit(s), ..dd13d7a
+upstream moved: 33 commit(s), ..04ef414
 Auto-merging .claude-plugin/marketplace.json
-Auto-merging README.md
+Auto-merging .github/workflows/ci.yml
+CONFLICT (modify/delete): .github/workflows/dependency-review.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/dependency-review.yml left in tree.
+CONFLICT (modify/delete): .github/workflows/gitleaks.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/gitleaks.yml left in tree.
+CONFLICT (modify/delete): .github/workflows/hol-plugin-scanner.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/hol-plugin-scanner.yml left in tree.
+CONFLICT (modify/delete): .github/workflows/release-npm.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/release-npm.yml left in tree.
+CONFLICT (modify/delete): .github/workflows/scorecard.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/scorecard.yml left in tree.
+Auto-merging .github/workflows/security.yml
 Auto-merging docs/reference.md
 Auto-merging package.json
 Auto-merging plugins/pstack/.claude-plugin/plugin.json
 Auto-merging plugins/pstack/.codex-plugin/plugin.json
 Auto-merging plugins/pstack/.muse-plugin/plugin.json
-Auto-merging plugins/pstack/skills/create-verification-skill/SKILL.md
-Auto-merging plugins/pstack/skills/poteto-mode/SKILL.md
 Auto-merging plugins/pstack/skills/poteto-mode/references/codex-tools.md
+Auto-merging tests/worktree-audit.test.mjs
 Auto-merging tools/forks.json
-Merge made by the 'ort' strategy.
- .claude-plugin/marketplace.json                    |    2 +-
- .github/ISSUE_TEMPLATE/bug_report.yml              |    1 +
- CHANGES.md                                         |   10 +
- CONTRIBUTING.md                                    |    1 +
- NOTICE.md                                          |    1 +
- README.md                                          |   24 +-
- VERSION                                            |    2 +-
- docs/reference.md                                  |   10 +-
- installer/lib/cli.mjs                              |    4 +-
- installer/lib/harnesses.mjs                        |   15 +-
- installer/package.json                             |    2 +-
- kimi.plugin.json                                   |    2 +-
- package.json                                       |    4 +-
- plugins/pstack/.antigravity-plugin/plugin.json     |    2 +-
- plugins/pstack/.claude-plugin/plugin.json          |    4 +-
- plugins/pstack/.codex-plugin/plugin.json           |    4 +-
- plugins/pstack/.github/plugin/plugin.json          |    2 +-
- plugins/pstack/.grok-plugin/plugin.json            |    2 +-
- plugins/pstack/.muse-plugin/plugin.json            |    7 +-
- plugins/pstack/package.json                        |    2 +-
- plugins/pstack/skills/automate-me/SKILL.md         |    2 +
- .../create-formal-verification-skill/SKILL.md      |    2 +
- .../skills/create-verification-skill/SKILL.md      |    2 +
- .../maintain-formal-verification-skill/SKILL.md    |    2 +
- .../skills/maintain-verification-skill/SKILL.md    |    2 +
- plugins/pstack/skills/no-prose/SKILL.md            |   51 +
- plugins/pstack/skills/poteto-help/SKILL.md         |    4 +-
- .../skills/poteto-help/references/recipes.md       |    2 +
- plugins/pstack/skills/poteto-mode/SKILL.md         |    2 +-
- .../pstack/skills/poteto-mode/playbooks/eval.md    |   18 +-
- .../skills/poteto-mode/references/agy-tools.md     |    1 +
- .../skills/poteto-mode/references/codex-tools.md   |    1 +
- .../skills/poteto-mode/references/copilot-tools.md |    1 +
- .../poteto-mode/references/freehand-tools.md       |   47 +
- plugins/pstack/skills/recall/SKILL.md              |    2 +
- plugins/pstack/skills/reflect/SKILL.md             |    2 +
- plugins/pstack/skills/setup-pstack/SKILL.md        |    2 +
- .../skills/setup-pstack/references/runtimes.md     |    5 +
- plugins/pstack/skills/show-me-your-work/SKILL.md   |    2 +
- plugins/pstack/skills/statechart/SKILL.md          |  138 +-
- .../pstack/skills/statechart/references/render.md  |  144 +-
- .../skills/statechart/scripts/lean/Extract.lean    | 1466 ++++++++++++++++++++
- .../scripts/lean/backends/lemma-chart.ts           |  273 ++++
- .../statechart/scripts/lean/backends/mermaid.ts    |  178 +++
- .../scripts/lean/backends/proof-chart.ts           |  511 +++++++
- .../statechart/scripts/lean/backends/report.ts     |  266 ++++
- .../statechart/scripts/lean/frontends/facts.ts     |  276 ++++
- .../statechart/scripts/lean/frontends/view.ts      |  202 +++
- .../pstack/skills/statechart/scripts/lean/ir.ts    |  533 +++++++
- .../statechart/scripts/lean/passes/attribute.ts    |  167 +++
- .../statechart/scripts/lean/passes/blocks.ts       |   37 +
- .../statechart/scripts/lean/passes/budget.ts       |  179 +++
- .../skills/statechart/scripts/lean/passes/check.ts |   86 ++
- .../statechart/scripts/lean/passes/contract.ts     |  163 +++
- .../skills/statechart/scripts/lean/passes/fold.ts  |  227 +++
- .../statechart/scripts/lean/passes/inline.ts       |   99 ++
- .../skills/statechart/scripts/lean/passes/mark.ts  |  455 ++++++
- .../statechart/scripts/lean/passes/reduce.ts       |   60 +
- .../skills/statechart/scripts/lean/passes/trust.ts |  107 ++
- .../statechart/scripts/lean/passes/view-lemmas.ts  |  161 +++
- .../skills/statechart/scripts/lean/pipeline.ts     |  144 ++
- .../pstack/skills/statechart/scripts/lean/run.ts   |  463 +++++++
- .../skills/statechart/scripts/lean/toolchain.ts    |   72 +
- .../pstack/skills/statechart/scripts/statechart.ts |  130 +-
- .../statechart/scripts/test/lean-attribute.test.ts |  440 ++++++
- .../statechart/scripts/test/lean-cli.test.ts       |  359 +++++
- .../test/lean-corpus/BranchFold/BranchFold.lean    |   16 +
- .../test/lean-corpus/BranchFold/expected.exit      |    1 +
- .../scripts/test/lean-corpus/BranchFold/facts.json |  488 +++++++
- .../scripts/test/lean-corpus/BranchFold/lemmas.mmd |   11 +
- .../scripts/test/lean-corpus/BranchFold/proof.mmd  |   17 +
- .../scripts/test/lean-corpus/BranchFold/report.md  |   29 +
- .../scripts/test/lean-corpus/Clean/Clean.lean      |   25 +
- .../scripts/test/lean-corpus/Clean/expected.exit   |    1 +
- .../scripts/test/lean-corpus/Clean/facts.json      |  897 ++++++++++++
- .../scripts/test/lean-corpus/Clean/lemmas.mmd      |   18 +
- .../scripts/test/lean-corpus/Clean/proof.mmd       |   20 +
- .../scripts/test/lean-corpus/Clean/report.md       |   34 +
- .../test/lean-corpus/CustomAxiom/CustomAxiom.lean  |   10 +
- .../test/lean-corpus/CustomAxiom/expected.exit     |    1 +
- .../test/lean-corpus/CustomAxiom/facts.json        |  139 ++
- .../test/lean-corpus/CustomAxiom/lemmas.mmd        |   26 +
- .../scripts/test/lean-corpus/CustomAxiom/proof.mmd |   15 +
- .../scripts/test/lean-corpus/CustomAxiom/report.md |   26 +
- .../lean-corpus/EquationArms/EquationArms.lean     |    9 +
- .../test/lean-corpus/EquationArms/expected.exit    |    1 +
- .../test/lean-corpus/EquationArms/facts.json       |  475 +++++++
- .../test/lean-corpus/EquationArms/lemmas.mmd       |   11 +
- .../test/lean-corpus/EquationArms/proof.mmd        |   17 +
- .../test/lean-corpus/EquationArms/report.md        |   24 +
- .../test/lean-corpus/ErrorTactic/ErrorTactic.lean  |    8 +
- .../test/lean-corpus/ErrorTactic/expected.exit     |    1 +
- .../test/lean-corpus/ErrorTactic/facts.json        |  252 ++++
- .../test/lean-corpus/ErrorTactic/lemmas.mmd        |   15 +
- .../scripts/test/lean-corpus/ErrorTactic/proof.mmd |   24 +
- .../scripts/test/lean-corpus/ErrorTactic/report.md |   48 +
- .../lean-corpus/InlineSubproof/InlineSubproof.lean |    8 +
- .../test/lean-corpus/InlineSubproof/expected.exit  |    1 +
- .../test/lean-corpus/InlineSubproof/facts.json     |  490 +++++++
- .../test/lean-corpus/InlineSubproof/lemmas.mmd     |   11 +
- .../test/lean-corpus/InlineSubproof/proof.mmd      |   11 +
- .../test/lean-corpus/InlineSubproof/report.md      |   21 +
- .../scripts/test/lean-corpus/Mutual/Mutual.lean    |   23 +
- .../scripts/test/lean-corpus/Mutual/expected.exit  |    1 +
- .../scripts/test/lean-corpus/Mutual/facts.json     |  547 ++++++++
- .../scripts/test/lean-corpus/Mutual/lemmas.mmd     |   20 +
- .../scripts/test/lean-corpus/Mutual/proof.mmd      |   11 +
- .../scripts/test/lean-corpus/Mutual/report.md      |   26 +
- .../lean-corpus/NativeDecide/NativeDecide.lean     |    6 +
- .../test/lean-corpus/NativeDecide/expected.exit    |    1 +
- .../test/lean-corpus/NativeDecide/facts.json       |  137 ++
- .../test/lean-corpus/NativeDecide/lemmas.mmd       |   20 +
- .../test/lean-corpus/NativeDecide/proof.mmd        |   15 +
- .../test/lean-corpus/NativeDecide/report.md        |   24 +
- .../test/lean-corpus/TermMode/TermMode.lean        |   10 +
- .../test/lean-corpus/TermMode/expected.exit        |    1 +
- .../scripts/test/lean-corpus/TermMode/facts.json   |   71 +
- .../scripts/test/lean-corpus/TermMode/lemmas.mmd   |   16 +
- .../scripts/test/lean-corpus/TermMode/report.md    |   18 +
- .../test/lean-corpus/WithSorry/WithSorry.lean      |   14 +
- .../test/lean-corpus/WithSorry/expected.exit       |    1 +
- .../scripts/test/lean-corpus/WithSorry/facts.json  |  282 ++++
- .../scripts/test/lean-corpus/WithSorry/lemmas.mmd  |   21 +
- .../scripts/test/lean-corpus/WithSorry/proof.mmd   |   23 +
- .../scripts/test/lean-corpus/WithSorry/report.md   |   37 +
- .../statechart/scripts/test/lean-deps.test.ts      |  323 +++++
- .../statechart/scripts/test/lean-live.test.ts      | 1023 ++++++++++++++
- .../statechart/scripts/test/lean-render.test.ts    |  238 ++++
- .../statechart/scripts/test/lean-steps.test.ts     |  696 ++++++++++
- .../scripts/test/lean-toolchain-port.test.ts       |   55 +
- .../statechart/scripts/test/lean-view.test.ts      |  509 +++++++
- .../statechart/scripts/test/pipeline.test.ts       |   58 +
- plugins/pstack/skills/statechart/scripts/worker.ts |   59 +-
- plugins/pstack/vibe/plugin.json                    |    2 +-
- tests/generate.test.mjs                            |   12 +-
- tests/installer.test.mjs                           |   42 +-
- tests/mapping-coverage.test.mjs                    |   10 +
- tests/runtime-obligations.test.mjs                 |    4 +-
- tests/skill-references.test.mjs                    |    2 +-
- tools/forks.json                                   |    8 +-
- tools/harnesses/freehand.mjs                       |   25 +
- tools/runtime-schema-probe.mjs                     |   15 +-
- tools/runtime-schemas/freehand.json                |   19 +
- tools/runtimes.mjs                                 |    7 +-
- tools/substitutions.json                           |    5 +
- tools/upstream.json                                |    2 +-
- 146 files changed, 15085 insertions(+), 142 deletions(-)
- create mode 100644 plugins/pstack/skills/no-prose/SKILL.md
- create mode 100644 plugins/pstack/skills/poteto-mode/references/freehand-tools.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/Extract.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/backends/lemma-chart.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/backends/mermaid.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/backends/proof-chart.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/backends/report.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/frontends/facts.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/frontends/view.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/ir.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/attribute.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/blocks.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/budget.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/check.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/contract.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/fold.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/inline.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/mark.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/reduce.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/trust.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/passes/view-lemmas.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/pipeline.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/run.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/lean/toolchain.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-attribute.test.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-cli.test.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Clean/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Clean/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Clean/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Mutual/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/Mutual/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/TermMode/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/TermMode/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-deps.test.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-live.test.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-render.test.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-steps.test.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-toolchain-port.test.ts
- create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-view.test.ts
- create mode 100644 tools/harnesses/freehand.mjs
- create mode 100644 tools/runtime-schemas/freehand.json
-fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json, docs/reference.md
+Automatic merge failed; fix conflicts and then commit the result.
+fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json
 bun install v1.3.14 (0d9b296a)
 
 + typebox@1.3.34
 
-1 package installed [92.00ms]
+1 package installed [100.00ms]
 ok: 98 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, runtime obligations, plugin layout, agent frontmatter, and hooks pass their checks
 unknown: Claude Code: windowsHook: the hook's one command starts a .sh script; nothing here says which shell Claude Code runs a plugin hook with on Windows
@@ -270,7 +35,6 @@ unknown: Kimi Code CLI: wakeUp: any session: kimi-tools.md calls `CronCreate` a 
 unknown: Grok Build: reflect: grok.md has no reflect row and names no folder Grok Build loads project skills from
 unknown: DeepSeek Harness: reflect: dsh-tools.md has no reflect row and names no folder DeepSeek Harness loads project skills from
 unknown: DeepSeek Harness: wakeUp: any session: dsh-tools.md does not show that a `schedule_create` run returns to this session
-unknown: OpenCode 2: reflect: opencode-tools.md calls `.claude/skills/` a Claude-specific path that proves no load, and names no folder OpenCode loads an edited skill from
 unknown: OpenCode 2: wakeUp: a session with `schedule_create` alone: nothing shows that a `schedule_create` run returns to the session
 unknown: Vibe: reflect: vibe-tools.md's reflect row covers transcripts only, and the file names no folder Vibe loads project skills from
 ok: 98 generated files current
@@ -286,7 +50,6 @@ unknown: Kimi Code CLI: wakeUp: any session: kimi-tools.md calls `CronCreate` a 
 unknown: Grok Build: reflect: grok.md has no reflect row and names no folder Grok Build loads project skills from
 unknown: DeepSeek Harness: reflect: dsh-tools.md has no reflect row and names no folder DeepSeek Harness loads project skills from
 unknown: DeepSeek Harness: wakeUp: any session: dsh-tools.md does not show that a `schedule_create` run returns to this session
-unknown: OpenCode 2: reflect: opencode-tools.md calls `.claude/skills/` a Claude-specific path that proves no load, and names no folder OpenCode loads an edited skill from
 unknown: OpenCode 2: wakeUp: a session with `schedule_create` alone: nothing shows that a `schedule_create` run returns to the session
 unknown: Vibe: reflect: vibe-tools.md's reflect row covers transcripts only, and the file names no folder Vibe loads project skills from
 ok: local markdown links stay inside plugins/pstack/skills
