@@ -308,7 +308,7 @@
     },
     "plugins/pstack/skills/statechart/scripts/lean/run.ts": {
       "kind": "policy",
-      "why": "Checks Lake's bundled Lean version, limits toolchain children to the named environment used by the port, and matches qualified replay targets by their full suffix.",
+      "why": "Checks Lake's bundled Lean version, limits toolchain children to the named environment used by the port, matches qualified replay targets by their full suffix, and spawns abortable children in their own process group on POSIX so AbortSignal kills descendants that inherit stdio pipes via killGroup.",
       "since": "0.9.179",
       "upstream": "not-proposed"
     },
@@ -346,6 +346,12 @@
       "kind": "policy",
       "why": "Spawns the command with the named child environment from run.ts plus TLA2TOOLS and JAVA, not the whole environment, because the plugin directory's scanner reads a whole environment given to a child as a credential forward (MCP_FORWARDS_CREDENTIAL_ENV).",
       "since": "0.9.128",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/statechart/scripts/test/lean-cli.test.ts": {
+      "kind": "policy",
+      "why": "Writes fake extractor PID markers atomically, awaits child close instead of exit so stderr drains before matching, polls process.kill(pid, 0) until ESRCH like cli.test.ts so the signal-cleanup and abort tests do not flake while the kernel tears down and reaps the killed extractor, verifies AbortSignal kills pipe-inheriting grandchildren, and bounds test waits and fallback extractor cleanup on failure.",
+      "since": "0.9.185",
       "upstream": "not-proposed"
     },
     "plugins/pstack/skills/tdd/SKILL.md": {
