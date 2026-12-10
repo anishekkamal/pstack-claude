@@ -1,11 +1,6 @@
-upstream moved: 33 commit(s), ..04ef414
+upstream moved: 9 commit(s), ..57e5f8d
 Auto-merging .claude-plugin/marketplace.json
-Auto-merging .github/workflows/ci.yml
-CONFLICT (modify/delete): .github/workflows/dependency-review.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/dependency-review.yml left in tree.
 CONFLICT (modify/delete): .github/workflows/gitleaks.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/gitleaks.yml left in tree.
-CONFLICT (modify/delete): .github/workflows/hol-plugin-scanner.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/hol-plugin-scanner.yml left in tree.
-CONFLICT (modify/delete): .github/workflows/release-npm.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/release-npm.yml left in tree.
-CONFLICT (modify/delete): .github/workflows/scorecard.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/scorecard.yml left in tree.
 Auto-merging .github/workflows/security.yml
 Auto-merging docs/reference.md
 Auto-merging package.json
@@ -13,7 +8,6 @@ Auto-merging plugins/pstack/.claude-plugin/plugin.json
 Auto-merging plugins/pstack/.codex-plugin/plugin.json
 Auto-merging plugins/pstack/.muse-plugin/plugin.json
 Auto-merging plugins/pstack/skills/poteto-mode/references/codex-tools.md
-Auto-merging tests/worktree-audit.test.mjs
 Auto-merging tools/forks.json
 Automatic merge failed; fix conflicts and then commit the result.
 fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json
@@ -21,7 +15,7 @@ bun install v1.3.14 (0d9b296a)
 
 + typebox@1.3.34
 
-1 package installed [100.00ms]
+1 package installed [104.00ms]
 ok: 98 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, runtime obligations, plugin layout, agent frontmatter, and hooks pass their checks
 unknown: Claude Code: windowsHook: the hook's one command starts a .sh script; nothing here says which shell Claude Code runs a plugin hook with on Windows
