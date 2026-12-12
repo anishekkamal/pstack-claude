@@ -1,21 +1,32 @@
-upstream moved: 9 commit(s), ..57e5f8d
-Auto-merging .claude-plugin/marketplace.json
-CONFLICT (modify/delete): .github/workflows/gitleaks.yml deleted in HEAD and modified in upstream/main.  Version upstream/main of .github/workflows/gitleaks.yml left in tree.
-Auto-merging .github/workflows/security.yml
+upstream moved: 2 commit(s), ..3b19b39
 Auto-merging docs/reference.md
-Auto-merging package.json
-Auto-merging plugins/pstack/.claude-plugin/plugin.json
-Auto-merging plugins/pstack/.codex-plugin/plugin.json
-Auto-merging plugins/pstack/.muse-plugin/plugin.json
-Auto-merging plugins/pstack/skills/poteto-mode/references/codex-tools.md
 Auto-merging tools/forks.json
-Automatic merge failed; fix conflicts and then commit the result.
-fork overlay: updated plugins/pstack/.claude-plugin/plugin.json, plugins/pstack/.codex-plugin/plugin.json, package.json
+Merge made by the 'ort' strategy.
+ changes/lean-case-tag-prototype.md                 |  5 ++
+ changes/pi-tab-settle.md                           |  5 ++
+ docs/reference.md                                  |  2 +-
+ plugins/pstack/pi/agents.ts                        |  2 +
+ plugins/pstack/pi/index.ts                         | 14 +++++
+ plugins/pstack/pi/orca-child.ts                    |  4 +-
+ plugins/pstack/pi/rex-child.ts                     |  4 +-
+ plugins/pstack/pi/tab-child.ts                     | 22 ++++++--
+ .../pstack/skills/statechart/scripts/lean/ir.ts    |  4 +-
+ .../skills/statechart/scripts/lean/toolchain.ts    |  4 +-
+ .../scripts/test/lean-case-tag-port.test.ts        |  9 ++++
+ .../scripts/test/lean-toolchain-port.test.ts       |  8 +++
+ tests/pi/agents-launch.test.mjs                    | 62 +++++++++++++++++++++-
+ tests/pi/fake-interactive-pi.mjs                   |  9 ++++
+ tools/forks.json                                   | 12 +++++
+ 15 files changed, 155 insertions(+), 11 deletions(-)
+ create mode 100644 changes/lean-case-tag-prototype.md
+ create mode 100644 changes/pi-tab-settle.md
+ create mode 100644 plugins/pstack/skills/statechart/scripts/test/lean-case-tag-port.test.ts
+fork overlay: nothing to change
 bun install v1.3.14 (0d9b296a)
 
 + typebox@1.3.34
 
-1 package installed [104.00ms]
+1 package installed [67.00ms]
 ok: 98 generated files current
 ok: skill links, prose paths, model slugs, runtime packaging, runtime obligations, plugin layout, agent frontmatter, and hooks pass their checks
 unknown: Claude Code: windowsHook: the hook's one command starts a .sh script; nothing here says which shell Claude Code runs a plugin hook with on Windows
