@@ -137,7 +137,6 @@ export const DECLARED = {
     unmapped: {
       "plugin-dev": noPluginDev("dsh-tools.md", "DeepSeek Harness"),
       "CLAUDE.md": "dsh-tools.md names no instruction file DeepSeek Harness reads in place of `CLAUDE.md`",
-      ".claude/skills": noSkillsFolder("dsh-tools.md", "DeepSeek Harness"),
       "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects": "dsh-tools.md names no place DeepSeek Harness keeps session transcripts",
       mcp__: MCP_DESKTOP_ONLY,
     },
@@ -192,6 +191,12 @@ for (const runtime of RUNTIMES) {
         if (Object.hasOwn(words, term)) expect(mapping).toContain(words[term]);
       });
     }
+
+    // A row's left cell names Claude Code's store, so the TERMS check passes even when the row sends the runtime there.
+    test(`${runtime.name} has an Autopilot store of its own`, () => {
+      const store = runtime.name === "GitHub Copilot" ? "${COPILOT_HOME:-~/.copilot}/orchestrate/" : "pstack/orchestrate/<slug>/";
+      expect(mapping).toContain(`\`${store}\``);
+    });
   });
 }
 
@@ -255,7 +260,6 @@ describe("declared mapping coverage", () => {
       "Grok Build: .claude/skills",
       "DeepSeek Harness: plugin-dev",
       "DeepSeek Harness: CLAUDE.md",
-      "DeepSeek Harness: .claude/skills",
       "DeepSeek Harness: ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects",
       "DeepSeek Harness: mcp__",
       "OpenCode 2: mcp__",
